@@ -1,0 +1,921 @@
+% !TEX program = xelatex
+% Trabalho Final do Curso (Monografia) -- format UNTL/FECT Engenharia Informática
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}   % metrik sama dgn Times New Roman
+\setmonofont{Liberation Mono}[Scale=0.88]
+\usepackage[a4paper,left=4cm,right=3cm,top=4cm,bottom=3cm,headheight=34pt,headsep=1.2cm,footskip=1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{chngcntr}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,fit,calc}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- teks: justify, tanpa hyphenation (seperti Word), spasi 1,5 ----------
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\tolerance=2500 \emergencystretch=3em
+\setstretch{1.43}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=0pt,topsep=0pt,parsep=0pt,leftmargin=1.6em}
+\setlist[enumerate,2]{label=\alph*.}
+\widowpenalty=10000 \clubpenalty=10000
+
+\definecolor{pgbox}{HTML}{4472C4}
+
+% ---------- penomoran ----------
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}.\arabic{table}}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\captionsetup{font=it,labelsep=space,justification=centering,skip=3pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+
+% ---------- judul ----------
+\newcommand{\tituluTFC}{RELATÓRIU PROJETU -- CAKE ORDER MANAGEMENT APP}
+\newcommand{\naranHakerek}{[NARAN KOMPLETU]}
+\newcommand{\nreHakerek}{[NRE]}
+
+% ---------- sub-judul (1.1 / 1.5.1 / 2.2.4.1) ----------
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{0pt}
+\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{3pt}{0pt}
+\titleformat{\paragraph}[hang]{\bfseries\normalsize}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}{3pt}{0pt}
+
+% judul kapítulu: KAPÍTULU I / NARAN (sentru, bold)
+\newcommand{\kapitulu}[1]{\clearpage\stepcounter{section}%
+  \begin{center}\bfseries\fontsize{14}{20}\selectfont KAPÍTULU \Roman{section}\\#1\end{center}%
+  \addcontentsline{toc}{section}{KAPÍTULU \Roman{section} -- #1}\nopagebreak}
+% judul halaman nian (FICHA ORIENTADOR, AGRADESIMENTU, dsb.)
+\newcommand{\fronthead}[1]{\clearpage\begin{center}\bfseries\fontsize{14}{20}\selectfont #1\end{center}%
+  \addcontentsline{toc}{section}{#1}\nopagebreak}
+
+% ---------- tabela ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\hdr}[1]{\textbf{#1}}
+\newcommand{\tr}{\\\hline}
+\newenvironment{tbl}[1]{\par\centering\small\setstretch{1.1}\renewcommand{\arraystretch}{1.25}\tabularx{\linewidth}{#1}\hline}{\endtabularx\par\vspace{4pt}}
+
+% ---------- kódigu ----------
+\newcommand{\code}[1]{\texttt{#1}}
+\fvset{fontsize=\footnotesize,frame=single,framesep=6pt,rulecolor=\color{black},baselinestretch=1.0}
+
+% ---------- Scripts (lista no caption) ----------
+\newcounter{script}
+\makeatletter
+\def\l@script{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\scriptcaption}[1]{\refstepcounter{script}\par\nopagebreak{\centering\itshape Scripts \thescript. #1\par}\vspace{6pt}%
+  \addcontentsline{los}{script}{Scripts \thescript. #1}}
+\makeatother
+
+% ---------- TOC ----------
+\renewcommand{\cftdotsep}{2.2}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforesubsubsecskip}{0pt}
+\setlength{\cftbeforeparaskip}{0pt}
+\setlength{\cftsecindent}{0em}
+\setlength{\cftsecnumwidth}{0em}
+\setlength{\cftsubsecindent}{1em}
+\setlength{\cftsubsecnumwidth}{2.4em}
+\setlength{\cftsubsubsecindent}{2em}
+\setlength{\cftsubsubsecnumwidth}{3.4em}
+\setlength{\cftparaindent}{3em}
+\setlength{\cftparanumwidth}{4.4em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigpresnum}{Imajen~}
+\renewcommand{\cfttabpresnum}{Tabela~}
+\setlength{\cftfignumwidth}{4.6em}
+\setlength{\cfttabnumwidth}{4.6em}
+\setlength{\cftfigindent}{0em}
+\setlength{\cfttabindent}{0em}
+\setlength{\cftbeforefigskip}{0pt}
+\setlength{\cftbeforetabskip}{0pt}
+
+% ---------- header / footer ----------
+\fancypagestyle{front}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}}
+\fancypagestyle{body}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[C]{\parbox[b]{0.88\textwidth}{\centering\bfseries\normalsize\setstretch{1.25}\tituluTFC}}%
+  \fancyhead[R]{\begin{tikzpicture}[remember picture,overlay]%
+    \node[anchor=north east,fill=pgbox,rounded corners=3pt,minimum width=2.1cm,minimum height=0.7cm,text=white,inner xsep=7pt,align=left,font=\bfseries\normalsize]%
+      at ([xshift=-0.65cm,yshift=-1.15cm]current page.north east) {\makebox[1.6cm][l]{\thepage}};%
+  \end{tikzpicture}}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}}
+
+\hypersetup{pdftitle={Trabalho Final do Curso -- Cake Order Management App},pdfauthor={[Naran kompletu]}}
+
+% ---------- stail diagrama (hitam-putih, sama ho tipu akadémiku) ----------
+\tikzset{
+  lay/.style={draw=black,fill=black!6,align=center,text width=7.4cm,inner sep=4pt,font=\small},
+  ent/.style={draw=black,fill=white,rectangle split,rectangle split parts=2,rectangle split part fill={black!15,white},align=left,font=\scriptsize,inner sep=3pt,text width=3.9cm},
+  flow/.style={draw=black,fill=black!6,rounded corners=3pt,align=center,font=\small,text width=6.2cm,inner sep=4pt},
+  dec/.style={draw=black,fill=white,diamond,aspect=2.6,align=center,font=\small,inner sep=1pt,text width=3.0cm},
+  term/.style={draw=black,fill=black!15,rounded corners=8pt,align=center,font=\small\bfseries,inner sep=4pt,minimum width=2.4cm},
+  st/.style={draw=black,fill=black!6,rounded corners=6pt,align=center,font=\small\bfseries,minimum width=2.4cm,minimum height=0.9cm},
+  arr/.style={-{Stealth[length=2.2mm]},thick},
+}
+
+
+\newcommand{\minor}[1]{\par\noindent\textbf{#1}\par\nopagebreak}
+\newcommand{\figcap}[1]{\par\nopagebreak\vspace{2pt}{\centering\itshape\small #1\par}\vspace{6pt}}
+\newcommand{\tabcap}[1]{\needspace{7\baselineskip}\par{\centering\itshape\small #1\par}\vspace{3pt}\nopagebreak}
+\newcommand{\actor}[3]{\begin{scope}[shift={(#1,#2)}]\draw[thick] (0,0) circle (0.28); \draw[thick] (0,-0.28)--(0,-1.2); \draw[thick] (-0.5,-0.7)--(0.5,-0.7); \draw[thick] (0,-1.2)--(-0.4,-1.9); \draw[thick] (0,-1.2)--(0.4,-1.9); \node[below,font=\small,align=center] at (0,-1.9){#3};\end{scope}}
+\newcommand{\listrow}[3]{#1 & #2 & #3 \\ \hline}
+\begin{document}
+\pagestyle{front}
+\pagenumbering{roman}
+
+% ======================= COVER PAGE =======================
+% ======================= COVER PAGE =======================
+\thispagestyle{empty}
+\begin{center}
+\setstretch{1.3}
+\vspace*{-0.2cm}
+{\bfseries\fontsize{14}{20}\selectfont RELATORIO PROJETU \par}
+\vspace{0.7cm}
+{\bfseries DEZENVOLVIMENTU APLIKASAUN ANDROID CAKE ORDER MANAGEMENT HODI JERE PEDIDU BOLU UTILIZA KOTLIN NO JETPACK COMPOSE\par}
+\vspace{0.5cm}
+\vspace{0.5cm}
+\includegraphics[height=5.4cm]{img/logo_untl.jpg}\par
+\vspace{0.5cm}
+{\bfseries Acácio Elezito Paulo\par}
+{\itshape  20230204056\par}
+\vspace{0.3cm}
+{\bfseries Ezequiel Vieira Gonzaga Macedo\par}
+{\itshape  202230204065\par}
+\vspace{0.7cm}
+{\bfseries\fontsize{15}{19}\selectfont ENGENHARIA INFORMÁTICA / COMPUTER ENGINEERING\par}
+{\bfseries\fontsize{13}{17}\selectfont FACULDADE DE ENGENHARIA, CIÊNCIA E TECNOLOGIA\par}
+{\bfseries\fontsize{15}{19}\selectfont UNIVERSIDADE NACIONAL DE TIMOR LOROSA'E\par}
+\vspace{0.9cm}
+{\bfseries Hera/2026\par}
+\end{center}
+\clearpage
+
+% ======================= 2. ABSTRACT =======================
+\fronthead{ABSTRACT}
+Iha negósiu bolu uma-kain no padaria ki'ik barak, pedidu antesipadu sei hakerek iha livru kadernu, ne'ebé sai kauza ba dadus lakon ka estraga, susar atu buka, kalkulasaun folin ho liman ne'ebé bele sala, no la iha lembrete atu hahú halo bolu. Projetu ne'e dezenvolve \emph{Cake Order Management App}, aplikasaun Android ne'ebé integra jestaun kliente, pedidu, bolu ho tier (forma, tamanu, no kor), kalkulasaun folin automátiku, estadu pedidu, skedula entrega, no notifikasaun alarme iha database lokál ida.
+
+Metodu dezenvolvimentu uza abordajen \emph{iterative} ho faze sira hanesan análize rekizitu, dezeñu sistema, implementasaun, teste, no avaliasaun. Aplikasaun ne'e uza linguajen Kotlin, Jetpack Compose nu'udar UI, arkitetura MVVM, no database lokál Room (SQLite) ho tabela 7, no bele serbisu \emph{offline}. Folin tier foti husi tabela folin no rai nu'udar \emph{snapshot} atu folin pedidu antigu la muda bainhira folin foun define. Notifikasaun uza \code{AlarmManager} iha minutu 30 molok no iha oras entrega.
+
+Teste funsionál (\emph{black-box}) no \emph{unit test} ba módulu prinsipál sei avalia funsaun prinsipál, lójika folin, no notifikasaun [hatama rezultadu reál: kazu teste hira pasa husi total, tempu média]. Rezultadu ne'e sei hatudu se aplikasaun bele hadi'a efisiénsia, akuratesa folin, no pontualidade entrega pedidu bolu.
+
+\vspace{0.4cm}
+\noindent\textbf{Liafuan-xave:} \emph{Cake Order, Android, Kotlin, Jetpack Compose, Room Database, MVVM}
+
+% ======================= 3. TOC =======================
+\fronthead{TABLE OF CONTENTS}
+\begingroup\setstretch{1.25}\setcounter{tocdepth}{2}
+\noindent Cover Page\dotfill i\par
+\makeatletter\@starttoc{toc}\makeatother\endgroup
+
+% ======================= 4. LIST OF FIGURES =======================
+\fronthead{LIST OF FIGURES}
+\setstretch{1.2}\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabular}{|L{2.2cm}|L{9.0cm}|C{1.6cm}|}
+\hline
+\hdr{Nú.} & \hdr{Titulu figura} & \hdr{Kapítulu} \tr
+\listrow{Figure 3.1}{System Architecture Cake Order}{3.4}
+\listrow{Figure 3.2}{Use Case Diagram}{3.3}
+\listrow{Figure 3.3}{Flowchart Kria Pedidu no Agenda Alarme}{3.5}
+\listrow{Figure 3.4}{Entity Relationship Diagram (ERD)}{3.6}
+\listrow{Figure 4.1}{Interface Dashboard}{4.6}
+\listrow{Figure 4.2}{Interface Orders (Lista Pedidu)}{4.6}
+\listrow{Figure 4.3}{Interface Schedule (Kalendáriu)}{4.6}
+\listrow{Figure 4.4}{Pájina Detallu Kliente}{4.6}
+\end{tabular}
+
+% ======================= 5. LIST OF TABLES =======================
+\fronthead{LIST OF TABLES}
+\setstretch{1.2}\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabular}{|L{2.2cm}|L{9.0cm}|C{1.6cm}|}
+\hline
+\hdr{Nú.} & \hdr{Titulu tabela} & \hdr{Kapítulu} \tr
+\listrow{Table 2.1}{Komparasaun Estudu Relasionadu}{2.1}
+\listrow{Table 3.1}{Rekizitu Funsionál}{3.1}
+\listrow{Table 3.2}{Rekizitu Hardware no Software}{3.1}
+\listrow{Table 3.3}{Estrutura Tabela Database}{3.6}
+\listrow{Table 4.1}{Ferramenta Dezenvolvimentu}{4.1}
+\listrow{Table 5.1}{Rezultadu Teste Funsionál}{5.2}
+\listrow{Table 5.2}{Rezultadu Teste Performance}{5.5}
+\end{tabular}
+
+\clearpage
+\setstretch{1.43}\renewcommand{\arraystretch}{1}
+\pagestyle{body}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\kapitulu{INTRODUCTION}
+
+\subsection{Background}
+Bolu ba aniversáriu, kazamentu, no selebrasaun seluk hala'o ho pedidu antesipadu. Kada pedidu iha detallu barak: naran no kontaktu kliente, data no oras entrega, bolu hira, tier hira iha bolu ida-idak, forma no tamanu, kor, no folin. Informasaun hirak ne'e presiza loos tanba sala ki'ik bele halo bolu la tuir pedidu ka entrega tarde.
+
+Iha prátika, ema barak sei hakerek pedidu iha livru kadernu. Metodu ida-ne'e simples maibé iha risku: livru bele lakon ka estraga, susar atu buka pedidu antigu, folin kalkula ho liman no bele sala, no la iha lembrete atu hahú halo bolu iha tempu loos. Tanba ne'e, presiza dezenvolve \textbf{Cake Order Management App}, aplikasaun mobile ne'ebé rai pedidu hotu iha telemovel no fó lembrete automátiku molok entrega. Aplikasaun ne'e dezeña ba utilizadór ida (na'i-bolu) no bele uza bainhira la iha internet.
+
+Dezenvolvimentu aplikasaun ne'e hahú husi entrevista ho utilizadór prinsipál, ne'ebé hatudu nesesidade tolu: (1) rejistu pedidu ho detallu bolu ne'ebé kompletu, (2) kalkulasaun folin automátiku tuir tamanu no forma bolu, no (3) lembrete atu halo no entrega bolu. Rekizitu hirak ne'e sai baze ba dezeñu sistema, ba database, no ba lista funsaun aplikasaun nian. Projetu ne'e mós nu'udar oportunidade atu aplika matéria Engenharia Informática -- análize sistema, database relasionál, no programasaun mobile -- ba problema reál iha negósiu ki'ik.
+
+\subsection{Problem Identification}
+Bazeia ba prosesu pedidu bolu ho livru kadernu, problema prinsipál sira mak:
+\begin{enumerate}
+  \item Dadus kliente no pedidu rai iha livru fíziku deit, ne'ebé bele lakon, estraga, no susar atu buka.
+  \item Kalkulasaun folin bolu ho tier barak halo ho liman, tanba ne'e bele sala no gasta tempu.
+  \item Detallu bolu (forma, tamanu, kor, nota espesiál, foto referénsia) la rai ho di'ak no la estruturadu.
+  \item La iha lembrete atu hahú halo bolu no entrega, no risku haluha pedidu ida ka entrega tarde.
+  \item Susar atu hatene pedidu ida-ne'e iha estadu saida (pendente, iha prosesu, prontu, ka kompletu) no atu haree skedula entrega.
+\end{enumerate}
+
+Problema hirak ne'e liga malu. Bainhira detallu bolu la rai ho estrutura, kalkulasaun folin sai susar; bainhira la iha lembrete, bolu bele la prontu iha tempu entrega. Tanba ne'e solusaun ne'ebé presiza la'ós deit hatuun dadus ba komputadór, maibé sistema ida ne'ebé liga dadus kliente, detallu bolu, folin, estadu pedidu, no tempu entrega iha fatin ida.
+
+\subsection{Problem Formulation}
+\begin{enumerate}
+  \item Oinsá atu dezeña aplikasaun mobile ne'ebé bele rai dadus kliente, pedidu, bolu, no tier iha database lokál ida?
+  \item Oinsá atu kalkula folin pedidu automátiku bazeia ba forma no tamanu tier, no rai folin ne'e atu la muda ba pedidu antigu?
+  \item Oinsá atu implementa notifikasaun ne'ebé servisu loos iha tempu entrega, maske aplikasaun taka?
+  \item Oinsá atu hatudu katak aplikasaun ne'e halo serbisu loos no ajuda liu metodu livru kadernu?
+\end{enumerate}
+
+\subsection{Project Objectives}
+\textbf{Objetivu jerál:} Dezenvolve aplikasaun Android Cake Order Management App ne'ebé bele jere pedidu bolu ho efisiente, loos, no iha lembrete automátiku.
+
+\minor{Objetivu espesífiku:}
+\begin{itemize}
+  \item Halo análize rekizitu no dezeñu sistema (arkitetura MVVM, flowchart, no database).
+  \item Implementa módulu kliente, pedidu, bolu ho tier, tabela folin, skedula, no dashboard.
+  \item Implementa kalkulasaun folin automátiku no jestaun estadu pedidu.
+  \item Implementa notifikasaun alarme molok entrega, ho \emph{tap} notifikasaun loke detallu pedidu.
+  \item Halo teste (unit test no teste funsionál) no avalia rezultadu aplikasaun.
+\end{itemize}
+
+\subsection{Project Benefits}
+\begin{tbl}{|L{3.2cm}|Y|}
+\hdr{Benefisiáriu} & \hdr{Benefísiu} \tr
+Na'i-bolu (utilizadór) & Pedidu hotu rai iha telemovel, folin kalkula automátiku, no iha lembrete atu halo no entrega bolu \tr
+Kliente & Pedidu rejistu ho detallu kompletu no entrega tuir tempu ne'ebé hakbi'it \tr
+Negósiu ki'ik & Bele halo planu servisu tuir skedula no hatene pedidu pendente no prontu \tr
+Akadémiku & Referénsia ba dezenvolvimentu aplikasaun Android ho Kotlin, Compose, no Room iha Timor-Leste \tr
+\end{tbl}
+
+\subsection{Scope and Limitations}
+\textbf{Eskopu (\emph{scope}):}
+\begin{itemize}
+  \item Aplikasaun Android ba utilizadór ida (la presiza \emph{login}).
+  \item Módulu: Dashboard, Orders, Clients, Schedule, Settings (Tabela Folin, Tema, Ajuda, Privasidade).
+  \item Pedidu bele iha bolu barak, no bolu ida-idak bele iha tier barak ho forma, tamanu, no kor rasik.
+  \item Database lokál (Room/SQLite) no notifikasaun alarme.
+\end{itemize}
+\minor{Limitasaun:}
+\begin{itemize}
+  \item Aplikasaun ne'e ba Android deit (minSdk 26); seidauk iha versaun iOS.
+  \item Dadus rai iha telemovel deit; seidauk iha sinkronizasaun \emph{cloud} no uza-na'in barak.
+  \item Sistema la kobre pagamentu \emph{online}, stok sasán, no kontabilidade kompletu.
+  \item Opsaun \emph{Backup \& Restore} no seleksaun lian iha UI maibé seidauk ativu (iha kódigu sira komenta ona); \code{BootReceiver} seidauk agenda fali alarme depois aparellu \emph{restart}.
+  \item Interface uza lian Tetun/Inglés; lian sira seluk seidauk suporta.
+\end{itemize}
+
+\kapitulu{LITERATURE REVIEW}
+
+\subsection{Related Studies}
+Estudu kona-ba sistema jestaun pedidu (\emph{order management}) no aplikasaun mobile ba negósiu ki'ik existe ona iha nasaun no instituisaun oioin. Tabela tuirmai hatudu tipu sistema ne'ebé komún no diferensa sira ho projetu ne'e. \emph{(Hakerek-na'in tenke troka ho referénsia reál husi jornál/tese ne'ebé uza, no hatama iha Bibliografia.)}
+
+\tabcap{Table 2.1 -- Komparasaun Estudu Relasionadu}
+\begin{tbl}{|L{2.5cm}|L{2.9cm}|L{3.7cm}|Y|}
+\hdr{Tipu estudu} & \hdr{Foku prinsipál} & \hdr{Teknolojia tipikál} & \hdr{Diferensa ho Cake Order App} \tr
+[Estudu 1 -- autor, tinan] & Aplikasaun pedidu ba negósiu ki'ik & Android + SQLite & Cake Order App iha tier, kor, no kalkulasaun folin tuir forma no tamanu \tr
+[Estudu 2 -- autor, tinan] & Sistema lembrete/notifikasaun & AlarmManager/Firebase & Cake Order App uza alarme lokál no agenda fali depois \emph{restart} \tr
+[Estudu 3 -- autor, tinan] & Jestaun pedidu \emph{online} & Web/\emph{cloud} & Cake Order App serbisu \emph{offline} no la presiza servidór \tr
+\end{tbl}
+
+\subsection{Basic Concepts of Computer Engineering}
+\begin{itemize}
+  \item \textbf{Sistema informasaun:} konjuntu komponente (dadus, prosesu, ema, teknolojia) ne'ebé rekolla, prosesa, rai, no fahe informasaun.
+  \item \textbf{Aplikasaun mobile \emph{offline-first}:} aplikasaun ne'ebé rai no prosesa dadus iha aparellu rasik, la depende ba internet ka servidór.
+  \item \textbf{Sistema jestaun database (DBMS):} software ne'ebé jere kriasaun, aksesu, no seguransa dadus; modelu relasionál uza tabela ho xave primáriu no estranjeiru. SQLite mak DBMS ki'ik iha Android.
+  \item \textbf{Arkitetura MVVM:} separa aplikasaun ba \emph{Model} (dadus), \emph{View} (UI), no \emph{ViewModel} (estadu UI no lójika).
+  \item \textbf{CRUD:} operasaun báziku ba dadus -- Create, Read, Update, Delete.
+  \item \textbf{Alarme no notifikasaun Android:} sistema atu halo aplikasaun hatudu lembrete iha tempu espesífiku, maske aplikasaun taka.
+\end{itemize}
+
+Konseitu hirak ne'e relasiona ba malu iha projetu. Aplikasaun \emph{offline-first} halo utilizadór bele serbisu iha fatin ne'ebé la iha internet. Room fornese lapisan abstraksaun ba SQLite, no \emph{Flow} halo ekran atualiza automátiku bainhira dadus database muda. MVVM separa responsabilidade: ekran de'it hatudu estadu, ViewModel mak kalkula no desidi, no Repository mak hatene fatin dadus. Separasaun ne'e fasilita teste lójika (ezemplu kalkulasaun folin) la presiza loke ekran.
+
+\subsection{Hardware Components}
+Cake Order Management App nu'udar aplikasaun Android ne'ebé depende ba komponente aparellu tuirmai:
+\begin{tbl}{|L{5.4cm}|Y|}
+\hdr{Komponente} & \hdr{Funsaun iha sistema} \tr
+Telemovel/tablet Android & Plataforma ba aplikasaun no rai database lokál \tr
+Ekran \emph{touch} & Input no hatudu interface (form, lista, kalendáriu) \tr
+Storage internál & Rai fail database SQLite no foto referénsia bolu \tr
+Kámera/galeria & Foti ka hili foto referénsia bolu \tr
+Sistema alarme no notifikasaun (\code{AlarmManager}) & Hatudu lembrete iha tempu entrega \tr
+Bateria & Fornese enerjia; alarme tenke bele servisu bainhira aparellu iha modu \emph{idle} \tr
+\end{tbl}
+Aplikasaun la presiza sensór espesiál ka konexaun rede. Komponente importante ba funsionamentu mak storage internál (database no foto) no sistema alarme, tanba lembrete entrega depende ba alarme ne'ebé sistema operasionál jere.
+
+\subsection{Software and Programming}
+\begin{itemize}
+  \item \textbf{Kotlin:} linguajen programasaun prinsipál ba dezenvolvimentu Android.
+  \item \textbf{Jetpack Compose (Material 3):} \emph{toolkit} deklarativu atu harii UI Android ho komponente \code{@Composable}.
+  \item \textbf{Room:} \emph{library} abstraksaun SQLite ho \emph{entity}, DAO, no \emph{type converter}; \emph{compiler} Room kria kódigu liuhosi KSP.
+  \item \textbf{Navigation Compose:} jere navigasaun entre ekran (\code{AppNavHost}, \emph{route}).
+  \item \textbf{Kotlin Coroutines no Flow:} prosesa asinkronu no estadu reativu ba dadus database.
+  \item \textbf{Coil:} \emph{library} atu karga no hatudu imajen (foto bolu).
+  \item \textbf{Compose Calendar:} komponente kalendáriu ba ekran Skedula.
+\end{itemize}
+Iha projetu ne'e, Compose uza ba ekran hotu no ba form ho komponente espesiál hanesan \emph{color picker} ba kor tier. Room fornese \emph{entity}, DAO ho \emph{query} SQL, no relasaun (\code{@Relation}, \code{@Transaction}) atu foti pedidu ho bolu no tier iha \emph{query} ida. Navigation Compose jere \emph{route} hanesan \code{orders}, \code{clients}, no \code{client\_detail/\{clientID\}}, no Coil hatudu foto bolu husi storage internál.
+
+\subsection{Supporting Technologies}
+\begin{tbl}{|L{5.4cm}|Y|}
+\hdr{Teknolojia} & \hdr{Uza ba} \tr
+Android Studio & IDE atu hakerek, \emph{build}, no \emph{run} aplikasaun \tr
+Gradle (Kotlin DSL) & Sistema \emph{build} no jestaun dependénsia \tr
+Git / GitHub & Kontrolu versaun no kolaborasaun kódigu (\emph{feature branch}) \tr
+JUnit 4 & \emph{Unit test} ba lójika folin no estadu pedidu \tr
+draw.io & Halo diagrama ERD no dokumentasaun database \tr
+Emulador/telemovel Android & Testa aplikasaun no alarme \tr
+\end{tbl}
+Git ho \emph{feature branch} (ezemplu \code{feature/navigation}, \code{feature/clientlistscreen}) uza atu dezenvolve funsaun ida-idak separadamente molok \emph{merge} ba \emph{branch} prinsipál, no \code{CHANGELOG} rejistu mudansa prinsipál.
+
+\kapitulu{SYSTEM ANALYSIS AND DESIGN}
+
+\subsection{System Requirements}
+Rekizitu sistema foti husi entrevista ho utilizadór no husi análize prosesu livru kadernu. Rekizitu funsionál define buat ne'ebé aplikasaun tenke bele halo, no rekizitu la funsionál define kualidade ne'ebé hakarak. Tanba aplikasaun ba utilizadór ida deit, la iha aktór seluk no la presiza sistema \emph{login}.
+
+\minor{Rekizitu funsionál (Table 3.1)}
+\tabcap{Table 3.1 -- Rekizitu Funsionál}
+\begin{tbl}{|L{1.8cm}|Y|L{3.2cm}|}
+\hdr{Kód} & \hdr{Rekizitu} & \hdr{Uza-na'in} \tr
+FR-01 & Jere kliente (naran, telefone/WhatsApp, enderesu, nota) -- CRUD & Na'i-bolu \tr
+FR-02 & Kria, edita, no hamoos pedidu ho data pedidu, data no oras entrega, no nota & Na'i-bolu \tr
+FR-03 & Pedidu bele iha bolu barak; bolu ida-idak iha títulu, nota, foto, no data \emph{baking} & Na'i-bolu \tr
+FR-04 & Bolu bele iha tier barak; tier ida-idak iha forma, tamanu, no kor & Na'i-bolu \tr
+FR-05 & Kalkula folin tier no total pedidu automátiku husi tabela folin & Sistema \tr
+FR-06 & Jere tabela folin (forma, tamanu, folin) & Na'i-bolu \tr
+FR-07 & Troka estadu pedidu: Pending $\rightarrow$ In Progress $\rightarrow$ Ready $\rightarrow$ Completed (ka Cancelled) & Na'i-bolu \tr
+FR-08 & Buka no filtra pedidu tuir naran no estadu & Na'i-bolu \tr
+FR-09 & Notifikasaun alarme minutu 30 molok entrega no iha oras entrega; \emph{tap} notifikasaun loke detallu pedidu & Sistema \tr
+FR-10 & Hare pedidu iha kalendáriu skedula no sumáriu iha Dashboard & Na'i-bolu \tr
+FR-11 & Konfigurasaun: tema (\emph{dark mode}), tabela folin, ajuda, no polítika privasidade & Na'i-bolu \tr
+\end{tbl}
+
+\textbf{Rekizitu la funsionál:} \emph{offline} (la presiza internet); performance (ekran respondé lais, buka ho \emph{debounce} 300 ms); usabilidade (interface simples iha Tetun, \emph{dark mode}); konfiabilidade (integridade dadus ho \emph{foreign key} \code{CASCADE} no \emph{snapshot} folin); seguransa (dadus rai iha aparellu rasik, la transmite ba servidór).
+
+\minor{Rekizitu hardware no software (Table 3.2)}
+\tabcap{Table 3.2 -- Rekizitu Hardware no Software}
+\begin{tbl}{|L{5.4cm}|Y|}
+\hdr{Kategoria} & \hdr{Espesifikasaun} \tr
+Sistema operasionál (utilizadór) & Android 8.0 (API 26) ka liu; \emph{target} API 36 \tr
+Aparellu & Telemovel/tablet Android ho ekran \emph{touch} \tr
+Storage & Espasu livre ba database no foto bolu [\_\_ MB] \tr
+Permisaun aplikasaun & \code{POST\_NOTIFICATIONS} (husu iha \emph{runtime} Android 13+), \code{SCHEDULE\_EXACT\_ALARM}, \code{RECEIVE\_BOOT\_COMPLETED} \tr
+Ferramenta dezenvolvimentu & Android Studio, JDK 11, Gradle (AGP 8.13.2), Kotlin 2.0.21 \tr
+\end{tbl}
+
+\subsection{Hardware Design}
+Aplikasaun la presiza hardware espesiál no la presiza servidór. Dezeñu hardware simples: telemovel Android ida mak halo papél \emph{standalone} -- ekran \emph{touch} ba input, storage internál ba database no foto, kámera/galeria ba foto referénsia, no sistema alarme Android ba notifikasaun. Aplikasaun la liga ba rede; dadus hotu rai iha aparellu rasik.
+
+\subsection{Software Design}
+Aplikasaun dezeña tuir padraun \textbf{MVVM}:
+\begin{itemize}
+  \item \textbf{Model} (\code{data/}): \emph{entity} Room, DAO, relasaun (\code{OrderWithCakes}, \code{CakeWithTiers}, \dots), no \emph{repository}.
+  \item \textbf{View} (\code{ui/}): ekran Jetpack Compose (Dashboard, Orders, Clients, Schedule, Settings, form) no \code{AppNavHost}.
+  \item \textbf{ViewModel}: rai estadu UI (\code{OrderViewModel}, \code{NewOrderViewModel}, \code{ClientViewModel}, \dots), valida input, kalkula folin, no agenda alarme.
+\end{itemize}
+Ekran ida-idak iha klase \code{UiState} ne'ebé rai buat hotu ne'ebé ekran presiza atu hatudu rasik. Ezemplu ba ekran Kliente no Pedidu:
+\begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|}
+\hdr{Klase} & \hdr{Field} & \hdr{Funsaun} \tr
+\code{ClientUiState} & \code{clients}, \code{isLoading}, \code{errorMessage}, \code{searchQuery} & Lista kliente husi database, indikadór \emph{loading}, mensajen sala, no teksu pesquiza \tr
+\code{OrderUiState} & \code{orders}, \code{isLoading}, \code{errorMessage}, \code{selectedStatus} & Lista pedidu tuir estadu ne'ebé hili (\emph{default} \code{PENDING}) \tr
+\end{tbl}
+ViewModel hola dadus husi \emph{Repository} ho \emph{Flow}, atualiza \code{MutableStateFlow}, no ekran observa ho \code{collectAsStateWithLifecycle()}. Tanba ViewModel presiza \emph{Repository} nu'udar parámetru, kada ViewModel iha \code{ViewModelFactory} rasik.
+Use case sistema hatudu iha Figure 3.2.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[uc/.style={draw,ellipse,align=center,font=\scriptsize,minimum width=4.3cm,minimum height=0.9cm,inner sep=1pt}]
+  \draw (3,0.2) rectangle (12.8,-11.2);
+  \node[font=\small\bfseries] at (7.9,-0.2) {Cake Order Management App};
+  \actor{0.9}{-5.0}{Na'i-bolu\\(utilizadór)}
+  \actor{14.9}{-5.0}{Sistema\\(\code{AlarmManager})}
+  \node[uc] (a1) at (5.4,-1.3) {Jere kliente};
+  \node[uc] (a2) at (5.4,-2.5) {Jere pedidu};
+  \node[uc] (a3) at (5.4,-3.7) {Jere bolu no tier};
+  \node[uc] (a4) at (5.4,-4.9) {Jere tabela folin};
+  \node[uc] (a5) at (5.4,-6.1) {Troka estadu pedidu};
+  \node[uc] (a6) at (5.4,-7.3) {Buka no filtra pedidu};
+  \node[uc] (a7) at (5.4,-8.5) {Hare skedula (kalendáriu)};
+  \node[uc] (a8) at (5.4,-9.7) {Hare Dashboard};
+  \node[uc] (b1) at (10.4,-3.1) {Kalkula folin\\automátiku};
+  \node[uc] (b2) at (10.4,-6.1) {Agenda alarme\\(minutu 30 molok no oras entrega)};
+  \node[uc] (b3) at (10.4,-8.5) {Hatudu notifikasaun};
+  \foreach \k in {a1,a2,a3,a4,a5,a6,a7,a8} \draw (1.7,-4.2) -- (\k.west);
+  \draw (14.1,-4.2) -- (b1.east); \draw (14.1,-4.2) -- (b2.east); \draw (14.1,-4.2) -- (b3.east);
+  \draw[dashed,-{Stealth[length=2mm]}] (a3.east) -- node[above,font=\tiny]{<<include>>} (b1.west);
+  \draw[dashed,-{Stealth[length=2mm]}] (a2.east) -- node[above,font=\tiny,pos=0.45]{<<include>>} (b2.north west);
+  \draw[dashed,-{Stealth[length=2mm]}] (b2.south) -- node[right,font=\tiny]{<<include>>} (b3.north);
+\end{tikzpicture}}
+\figcap{Figure 3.2 -- Use Case Diagram Cake Order Management App.}
+\end{figure}
+
+\minor{Ekran no use case prinsipál:}
+\begin{tbl}{|L{3.2cm}|Y|}
+\hdr{Ekran} & \hdr{Use case (Na'i-bolu)} \tr
+Dashboard & Hare sumáriu pedidu loron ohin, pedidu pendente no prontu, total kliente, no pedidu tuir mai \tr
+Orders & Buka no filtra pedidu, troka estadu pedidu (\emph{Komesa Baking}, dsb.), kria pedidu foun \tr
+Order Detail / Form & Hare detallu pedidu; kria ka edita pedidu ho bolu no tier \tr
+Clients & Hare lista kliente, kria kliente foun, hare detallu no istória pedidu kliente \tr
+Schedule & Hare pedidu iha kalendáriu tuir data entrega \tr
+Settings & Jere tabela folin, \emph{backup/restore}, tema, lian, ajuda, no polítika privasidade \tr
+\end{tbl}
+
+\subsection{System Architecture}
+Aplikasaun uza arkitetura \textbf{lapisan (\emph{layered}) MVVM} ho subsistema notifikasaun separadu (Figure 3.1):
+\begin{tbl}{|L{2.7cm}|L{5.2cm}|Y|}
+\hdr{Kamada} & \hdr{Komponente} & \hdr{Responsabilidade} \tr
+UI (View) & Compose screens, \code{AppNavHost}, \code{AppTopBar}, \emph{bottom navigation} & Hatudu interface no simu input utilizadór \tr
+ViewModel & \code{*ViewModel} no \code{*ViewModelFactory} & Rai estadu UI, valida, kalkula folin, no agenda alarme \tr
+Repository & \code{OrderRepository}, \code{ClientRepository}, \code{CakeRepository}, \dots & Interfase úniku ba dadus; hakbesik DAO \tr
+Data (Room) & DAO, \code{OrderDatabase} (SQLite) & Rai no jere dadus permanente \tr
+Sistema Android & \code{AlarmManager}, \code{NotificationReceiver}, \code{BootReceiver} & Hatudu lembrete iha tempu entrega no agenda fali depois \emph{restart} \tr
+\end{tbl}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[lay] (ui) {\textbf{UI Layer (Jetpack Compose)}\\Dashboard $\cdot$ Orders $\cdot$ Clients $\cdot$ Schedule $\cdot$ Settings\\\code{AppNavHost} (Navigation Compose)};
+  \node[lay,below=of ui] (vm) {\textbf{ViewModel}\\\code{OrderViewModel} $\cdot$ \code{NewOrderViewModel} $\cdot$ \code{ClientViewModel} $\cdot$ \code{ScheduleViewModel} $\cdot$ \code{DashboardViewModel}};
+  \node[lay,below=of vm] (repo) {\textbf{Repository}\\Order $\cdot$ Client $\cdot$ Cake $\cdot$ Tier $\cdot$ Shape $\cdot$ Size $\cdot$ PriceTable};
+  \node[lay,below=of repo] (db) {\textbf{Room Database (SQLite)}\\DAO + 7 tabela (\code{OrderDatabase}, version 5)};
+  \node[lay,right=1.6cm of vm,text width=5.2cm,dashed] (alarm) {\textbf{Subsistema Notifikasaun}\\\code{AlarmScheduler}\\$\downarrow$\\\code{AlarmManager}\\$\downarrow$\\\code{NotificationReceiver}\\$\downarrow$\\\code{NotificationHelper}};
+  \node[lay,below=0.9cm of alarm,text width=5.2cm,dashed] (boot) {\code{BootReceiver}\\(agenda fali depois \emph{restart})};
+  \draw[arr] (ui) -- node[right,font=\scriptsize]{aksaun} (vm);
+  \draw[arr] (vm) -- node[right,font=\scriptsize]{husu/rai dadus} (repo);
+  \draw[arr] (repo) -- node[right,font=\scriptsize]{DAO} (db);
+  \draw[arr,dashed] (vm.east) -- node[above,font=\scriptsize]{agenda} (alarm.west);
+  \draw[arr,dashed] (boot.north) -- (alarm.south);
+  \draw[arr,dashed] ($(vm.north)+(-2.2,0)$) -- node[left,font=\scriptsize]{\code{StateFlow}} ($(ui.south)+(-2.2,0)$);
+\end{tikzpicture}}
+\figcap{Figure 3.1 -- Arkitetura MVVM Cake Order Management App.}
+\end{figure}
+
+Fluxu dadus: Ekran $\rightarrow$ ViewModel $\rightarrow$ Repository $\rightarrow$ DAO $\rightarrow$ Room (SQLite) $\rightarrow$ \emph{Flow} $\rightarrow$ ViewModel $\rightarrow$ ekran atualiza.
+
+Ezemplu ba ekran Pedidu: (1) \code{OrderDatabase.getInstance()} fó \emph{singleton} database; (2) \code{OrderRepository} kria husi \code{orderDao()}; (3) \code{OrderViewModelFactory} produz \code{OrderViewModel}; (4) \code{OrderViewModel} foti pedidu ho filtru estadu liuhosi \emph{Flow}; (5) \emph{Flow} atualiza \code{OrderUiState}; (6) \code{OrderListScreen} re-\emph{render} automátiku. Bainhira utilizadór klik botaun \emph{Komesa Baking}, ViewModel troka estadu iha database no \emph{Flow} halo lista atualiza la presiza \emph{refresh} manuál.
+
+\subsection{Flowchart and Algorithm}
+\minor{Estadu pedidu}
+Pedidu iha estadu lima (\code{OrderStatus}). Fungsaun \code{nextStatus()} define pasu tuirmai; \code{COMPLETED} no \code{CANCELLED} mak estadu final (diagrama iha okos).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[st] (p) {PENDING};
+  \node[st,right=1cm of p] (i) {IN\_PROGRESS};
+  \node[st,right=1cm of i] (r) {READY};
+  \node[st,right=1cm of r,black!15] (c) {COMPLETED};
+  \node[st,below=0.9cm of r,dashed] (x) {CANCELLED};
+  \draw[arr] (p) -- (i); \draw[arr] (i) -- (r); \draw[arr] (r) -- (c);
+  \node[font=\scriptsize,align=left,right=0.4cm of x] {estadu final seluk\\(la iha \code{nextStatus()})};
+\end{tikzpicture}
+\figcap{Diagrama estadu pedidu (\code{OrderStatus}).}
+\end{figure}
+
+\minor{Algoritmu Kria Pedidu no Agenda Alarme}
+\begin{enumerate}
+  \item Utilizadór hili kliente (ka kria kliente foun) no define data/oras entrega.
+  \item Utilizadór aumenta bolu ida ka liu: títulu, nota, foto, no data \emph{baking}.
+  \item Ba bolu ida-idak, utilizadór aumenta tier: hili forma, tamanu, no kor.
+  \item Sistema buka folin iha \code{price\_table} ho xave (forma, tamanu) no rai folin ne'e iha tier (\emph{snapshot}).
+  \item Sistema kalkula total pedidu = soma folin tier hotu iha bolu hotu.
+  \item Sistema rai kliente, pedidu, bolu, no tier iha database Room.
+  \item Se data entrega prenxe: sistema agenda alarme iha oras entrega no alarme ida tan minutu 30 molok entrega. Se mamuk, la agenda alarme.
+  \item Bainhira oras alarme to'o, \code{NotificationReceiver} hatudu notifikasaun ho mensajen pedidu.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{!}{10.2cm}{%
+\begin{tikzpicture}[node distance=0.5cm]
+  \node[term] (s) {Inísiu};
+  \node[flow,below=of s] (a) {Hili/kria kliente no define data entrega};
+  \node[flow,below=of a] (b) {Aumenta bolu (títulu, nota, foto, data \emph{baking})};
+  \node[flow,below=of b] (c) {Aumenta tier: forma, tamanu, kor};
+  \node[flow,below=of c] (d) {Buka folin iha \code{price\_table} (\emph{snapshot} iha tier); total = soma folin tier hotu};
+  \node[flow,below=of d] (f) {Rai pedidu, bolu, no tier iha Room};
+  \node[dec,below=0.7cm of f] (g) {Data entrega prenxe?};
+  \node[flow,below=0.9cm of g] (h) {Agenda alarme: oras entrega no minutu 30 molok};
+  \node[term,below=of h] (z) {Remata};
+  \node[flow,right=1.2cm of g,text width=3.2cm] (n) {La agenda alarme};
+  \foreach \u/\v in {s/a,a/b,b/c,c/d,d/f,f/g,h/z} \draw[arr] (\u) -- (\v);
+  \draw[arr] (g) -- node[right,font=\scriptsize]{Sin} (h);
+  \draw[arr] (g) -- node[above,font=\scriptsize]{Lae} (n);
+  \draw[arr] (n.south) |- (z.east);
+\end{tikzpicture}}
+\figcap{Figure 3.3 -- Flowchart kria pedidu no agenda alarme.}
+\end{figure}
+
+\minor{Algoritmu Troka Estadu Pedidu}
+\begin{enumerate}
+  \item Utilizadór klik botaun estadu iha lista pedidu (ezemplu \emph{Komesa Baking}).
+  \item Sistema hola estadu atuál no vizita \code{nextStatus()}.
+  \item Se rezultadu la \code{null}, sistema halo \code{UPDATE orders SET status = ...} ba pedidu ne'e.
+  \item \emph{Flow} database emite lista foun no ekran atualiza.
+  \item Se estadu \code{COMPLETED} ka \code{CANCELLED}, la iha pasu tuir mai.
+\end{enumerate}
+Kansela pedidu halo husi ekran Detallu Pedidu: opsaun \emph{Cancel} hatudu bainhira pedidu seidauk kompletu no seidauk kansela, ho dialogu konfirmasaun molok troka estadu ba \code{CANCELLED}.
+
+\minor{Algoritmu Kalkula Folin Tier}
+\begin{enumerate}
+  \item Utilizadór hili forma no tamanu (inches) ba tier.
+  \item \code{getPriceFor(shape, size)} buka folin iha \code{price\_table} ho xave forma no tamanu.
+  \item Folin ne'ebé hetan hatama iha \code{TierDraft.price} (\emph{snapshot}).
+  \item \code{calculateTotal()} soma folin tier hotu iha bolu hotu no atualiza total pedidu.
+\end{enumerate}
+
+\minor{Algoritmu Hare Skedula}
+\begin{enumerate}
+  \item Ekran Skedula hatudu kalendáriu fulan ida; ViewModel foti pedidu fulan ne'e ho \emph{query} \code{delivery\_date LIKE 'yyyy-MM\%'}.
+  \item Data ne'ebé iha pedidu marka ho pontu iha kalendáriu.
+  \item Bainhira utilizadór klik data, ViewModel foti pedidu data ne'e ho \emph{query} \code{delivery\_date LIKE 'yyyy-MM-dd\%'} no hatudu iha lista.
+\end{enumerate}
+\needspace{11\baselineskip}
+\subsection{Database Design}
+Database Room (\code{OrderDatabase}, version 5) ho tabela 7 (Table 3.3):
+\tabcap{Table 3.3 -- Estrutura Tabela Database}
+\begin{tbl}{|L{2.2cm}|L{5.4cm}|Y|}
+\hdr{Tabela} & \hdr{Atributu prinsipál} & \hdr{Relasaun} \tr
+clients & client\_id (PK), name, phone, address, notes, created\_at & 1--N ba orders \tr
+orders & order\_id (PK), client\_id (FK), order\_date, delivery\_date, total\_price, order\_notes, status & N--1 ba clients; 1--N ba cakes \tr
+cakes & cake\_id (PK), order\_id (FK), cake\_title, cake\_notes, image\_uri, baking\_date & N--1 ba orders; 1--N ba tiers \tr
+tiers & tier\_id (PK), cake\_id (FK), level, shape\_id (FK), size\_id (FK), color\_hex, price & N--1 ba cakes, shapes, sizes \tr
+shapes & shape\_id (PK), shape\_name & 1--N ba tiers no price\_table \tr
+sizes & size\_id (PK), inches & 1--N ba tiers no price\_table \tr
+price\_table & price\_id (PK), shape\_id (FK), size\_id (FK), price & N--1 ba shapes, sizes \tr
+\end{tbl}
+
+Desizaun dezeñu importante: (1) kor rai direta iha \code{tiers.color\_hex} (la presiza tabela kor); (2) folin tier \emph{snapshot} husi \code{price\_table} bainhira pedidu kria, tanba ne'e folin foun la muda pedidu antigu; (3) forma rai iha tier, la iha bolu, tanba bolu ida bele iha tier ho forma diferente; (4) notifikasaun la rai nu'udar tabela, maibé komportamentu ne'ebé tuir \code{delivery\_date}; (5) \code{ON DELETE CASCADE} iha relasaun sira hodi hamoos dadus filho bainhira dadus aman hamoos.
+
+Regra data no estadu: \code{delivery\_date} rai iha pedidu (regra ``pedidu 1 = entrega 1''; se kliente hakarak entrega iha data diferente, kria pedidu separadu); \code{baking\_date} rai iha bolu ida-idak tanba bolu sira iha pedidu ida bele iha tempu halo diferente; no \code{status} rai iha pedidu atu pedidu tomak muda hamutuk husi \code{PENDING} to'o \code{COMPLETED}. Kliente ida bele iha pedidu barak, no rejistu kliente hanesan uza fali.
+
+Bainhira database kria dahuluk, \code{SeedData} (via \code{PrepopulateCallback}) hatama forma (Circle, Square, Heart), tamanu (6, 8, 10, 12 inches), no folin inísiu ba kombinasaun forma$\times$tamanu, no halo ho \code{Dispatchers.IO} atu la bloka \emph{thread} prinsipál. Utilizadór bele troka folin ne'e iha ekran Tabela Folin.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[ent] (cl) at (0,0) {\textbf{clients}\nodepart{second}\underline{client\_id} (PK)\\name, phone, address\\notes, created\_at};
+  \node[ent] (or) at (6.2,0) {\textbf{orders}\nodepart{second}\underline{order\_id} (PK)\\client\_id (FK)\\order\_date, delivery\_date\\total\_price, order\_notes, status};
+  \node[ent] (ca) at (12.4,0) {\textbf{cakes}\nodepart{second}\underline{cake\_id} (PK)\\order\_id (FK)\\cake\_title, cake\_notes\\image\_uri, baking\_date};
+  \node[ent] (sh) at (6.2,-4.4) {\textbf{shapes}\nodepart{second}\underline{shape\_id} (PK)\\shape\_name};
+  \node[ent] (ti) at (12.4,-4.4) {\textbf{tiers}\nodepart{second}\underline{tier\_id} (PK)\\cake\_id, shape\_id, size\_id (FK)\\level, color\_hex, price};
+  \node[ent] (pt) at (6.2,-7.9) {\textbf{price\_table}\nodepart{second}\underline{price\_id} (PK)\\shape\_id, size\_id (FK)\\price};
+  \node[ent] (sz) at (12.4,-7.9) {\textbf{sizes}\nodepart{second}\underline{size\_id} (PK)\\inches};
+  \draw[thick,black] (cl.east) -- node[above,font=\scriptsize,pos=0.15]{1} node[above,font=\scriptsize,pos=0.85]{N} (or.west);
+  \draw[thick,black] (or.east) -- node[above,font=\scriptsize,pos=0.15]{1} node[above,font=\scriptsize,pos=0.85]{N} (ca.west);
+  \draw[thick,black] (ca.south) -- node[right,font=\scriptsize,pos=0.12]{1} node[right,font=\scriptsize,pos=0.88]{N} (ti.north);
+  \draw[thick,black] (ti.west) -- node[above,font=\scriptsize,pos=0.12]{N} node[above,font=\scriptsize,pos=0.88]{1} (sh.east);
+  \draw[thick,black] (ti.south) -- node[right,font=\scriptsize,pos=0.12]{N} node[right,font=\scriptsize,pos=0.88]{1} (sz.north);
+  \draw[thick,black] (sh.south) -- node[right,font=\scriptsize,pos=0.12]{1} node[right,font=\scriptsize,pos=0.88]{N} (pt.north);
+  \draw[thick,black] (sz.west) -- node[above,font=\scriptsize,pos=0.12]{1} node[above,font=\scriptsize,pos=0.88]{N} (pt.east);
+  \node[font=\scriptsize\itshape,text width=4.6cm,align=left] at (0,-6.2) {Tier foti folin husi \texttt{price\_table} (forma, tamanu) no rai nu'udar \emph{snapshot} iha \texttt{tiers.price}.};
+\end{tikzpicture}}
+\figcap{Figure 3.4 -- Entity Relationship Diagram (ERD) database Cake Order Management App.}
+\end{figure}
+
+\kapitulu{IMPLEMENTATION}
+
+\subsection{Development Environment}
+\tabcap{Table 4.1 -- Ferramenta Dezenvolvimentu}
+\begin{tbl}{|L{3.4cm}|L{4.6cm}|Y|}
+\hdr{Ferramenta} & \hdr{Versaun/Detalle} & \hdr{Funsaun} \tr
+Sistema operasionál & [Windows/Linux -- hatama] & Plataforma dezenvolvimentu \tr
+Android Studio & [versaun -- hatama] & IDE dezenvolvimentu \tr
+Kotlin & 2.0.21 & Linguajen programasaun \tr
+Android Gradle Plugin & 8.13.2 & \emph{Build} aplikasaun \tr
+Android SDK & compileSdk 36, minSdk 26, targetSdk 36 & Nivel API Android \tr
+Jetpack Compose & Material 3, Compose BOM & UI deklarativu \tr
+Room + KSP & Room 2.7.1 & Database lokál \tr
+Navigation Compose & 2.8.3 & Navigasaun ekran \tr
+Coil & 2.7.0 & Karga imajen \tr
+Git / GitHub & Repozitóriu \texttt{Noro18/CakeOrder} & Kontrolu versaun \tr
+\end{tbl}
+
+\subsection{Hardware Implementation}
+Implementasaun \emph{hardware} limita ba uza kapasidade aparellu Android. Notifikasaun implementa ho \code{AlarmManager}: \code{AlarmSchedulerImpl} uza \code{setExactAndAllowWhileIdle} atu alarme to'o iha tempu loos maske aparellu iha modu \emph{idle}. Se permisaun alarme \emph{exact} la fó (Android 12+), sistema fila ba \code{setWindow} ho janela minutu 10. Alarme ida-idak agenda ho \code{PendingIntent} (\code{FLAG\_IMMUTABLE}) ho \code{requestCode} uniku husi \code{orderId}, ho prefiksu \code{E\_} ba alarme oras entrega no \code{W\_} ba alarme minutu 30 molok.
+
+Bainhira alarme to'o, \code{NotificationReceiver} simu \emph{broadcast} no \code{NotificationHelper} hatudu notifikasaun iha \emph{channel} \code{ORDER\_REMINDERS\_CHANNEL}. Bainhira utilizadór \emph{tap} notifikasaun, \code{MainActivity} lee \code{orderId} husi \emph{intent} no navega ba ekran Detallu Pedidu. Iha Android 13+, \code{MainActivity} husu permisaun \code{POST\_NOTIFICATIONS} iha \emph{runtime}. \code{BootReceiver} rejistu ona iha \emph{manifest} ba \code{BOOT\_COMPLETED}, maibé lójika atu agenda fali alarme depois \emph{restart} seidauk implementa (TODO iha kódigu). Aplikasaun testa iha aparellu Android [modelu/versaun -- hatama].
+
+\subsection{Software Implementation}
+Estrutura diretóriu projetu (MVVM):
+\begin{Verbatim}
+ordermanagementcake/
+├── MainActivity.kt
+├── data/
+│   ├── local/
+│   │   ├── OrderDatabase.kt     # Room database (7 entity, version 5)
+│   │   ├── SeedData.kt          # forma, tamanu, no folin inísiu
+│   │   ├── dao/                 # ClientDao, OrderDao, CakeDao, TierDao, ...
+│   │   ├── entities/            # Client, Order, Cake, Tier, Shape, Size, PriceTable
+│   │   └── relations/           # OrderWithCakes, CakeWithTiers, ...
+│   ├── repository/              # *Repository
+│   ├── draft/DraftModels.kt     # OrderDraft, CakeDraft, TierDraft
+│   └── util/ImageHelper.kt
+├── notifications/               # AlarmScheduler, NotificationReceiver, BootReceiver
+└── ui/
+    ├── navigation/NavGraph.kt   # AppNavHost
+    ├── dashboard/  orders/  clients/  schedule/  settings/
+    ├── forms/                   # NewOrderForm, NewCakeForm, NewTierForm, NewClientForm
+    ├── components/              # AppTopBar, AppDrawer, ...
+    └── theme/                   # Color, Theme, Type
+\end{Verbatim}
+Módulu ne'ebé implementa ona: (1) Dashboard, (2) Jestaun kliente, (3) Jestaun pedidu ho bolu no tier, (4) Tabela folin, (5) Estadu pedidu no pesquiza/filtru, (6) Skedula (kalendáriu), (7) Notifikasaun alarme, (8) Konfigurasaun (tema, tabela folin, ajuda, privasidade). Opsaun \emph{Backup \& Restore} no seleksaun lian iha kódigu maibé seidauk ativu iha menu Settings.
+
+\subsection{Programming and Coding}
+Ezemplu kódigu (\emph{excerpt}) ba estadu pedidu no transisaun tuir mai:
+\begin{Verbatim}
+enum class OrderStatus {
+    PENDING, IN_PROGRESS, READY, COMPLETED, CANCELLED;
+
+    fun nextStatus(): OrderStatus? = when (this) {
+        PENDING     -> IN_PROGRESS
+        IN_PROGRESS -> READY
+        READY       -> COMPLETED
+        else        -> null   // estadu final
+    }
+}
+\end{Verbatim}
+Ezemplu kódigu (\emph{excerpt}) ba kalkulasaun total folin pedidu (\code{OrderDraft}):
+\begin{Verbatim}
+fun calculateTotal(): Double {
+    return cakes.sumOf { cake ->
+        cake.tiers.sumOf { it.price }
+    }
+}
+\end{Verbatim}
+\needspace{12\baselineskip}Ezemplu kódigu (\emph{excerpt}) ba entidade \code{TierEntity} ho \emph{foreign key} no \emph{snapshot} folin:
+\begin{Verbatim}
+@Entity(tableName = "tiers",
+    foreignKeys = [ /* CakeEntity, ShapeEntity, SizeEntity (CASCADE) */ ])
+data class TierEntity(
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "tier_id") val id: Int = 0,
+    @ColumnInfo(name = "cake_id") val cakeId: Int,
+    @ColumnInfo(name = "level") val level: Int,
+    @ColumnInfo(name = "shape_id") val shapeId: Int,
+    @ColumnInfo(name = "size_id") val sizeId: Int,
+    @ColumnInfo(name = "color_hex") val colorHex: String,
+    @ColumnInfo(name = "price") val price: Double   // snapshot
+)
+\end{Verbatim}
+\needspace{12\baselineskip}Ezemplu kódigu (\emph{excerpt}) ba agenda alarme iha \code{NewOrderViewModel}:
+\begin{Verbatim}
+val format = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
+val timeInMillis = (format.parse(deliveryDateStr) ?: return).time
+val thirtyMinsInMillis = 30 * 60 * 1000L
+
+alarmScheduler.scheduleAlarm(orderId, timeInMillis,
+                             messageExact, true)
+alarmScheduler.scheduleAlarm(orderId, timeInMillis - thirtyMinsInMillis,
+                             message30, false)
+\end{Verbatim}
+\needspace{12\baselineskip}Ezemplu \emph{query} DAO (\code{OrderDao}) ba estadu, skedula, no estatístika Dashboard:
+\begin{Verbatim}
+@Query("UPDATE orders SET status = :status WHERE order_id = :orderId")
+suspend fun updateStatus(orderId: Int, status: OrderStatus)
+
+@Query("SELECT * FROM orders WHERE delivery_date LIKE :monthPrefix || '%'")
+fun getOrdersByMonth(monthPrefix: String): Flow<List<OrderEntity>>
+
+@Query("SELECT COUNT(*) FROM orders WHERE status = :status")
+fun countOrdersByStatus(status: OrderStatus): Flow<Int>
+
+@Query("SELECT COALESCE(SUM(total_price), 0) FROM orders")
+fun getTotalRevenue(): Flow<Double>
+\end{Verbatim}
+\needspace{10\baselineskip}Ezemplu \code{ViewModelFactory} atu hatama \emph{Repository} ba ViewModel:
+\begin{Verbatim}
+class ClientViewModelFactory(
+    private val repository: ClientRepository
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(ClientViewModel::class.java)) {
+            return ClientViewModel(repository) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
+    }
+}
+\end{Verbatim}
+Prátika importante: \emph{foreign key} ho \code{CASCADE}, folin \emph{snapshot}, \code{PendingIntent} ho \code{FLAG\_IMMUTABLE}, \code{requestCode} uniku ba alarme ida-idak, no separasaun UI--ViewModel--Repository atu fasilita teste.
+
+\subsection{System Integration}
+Integrasaun halo iha pasu tuirmai:
+\begin{enumerate}
+  \item Liga \code{AppNavHost} ho ekran hotu (Dashboard, Orders, Clients, Schedule, Settings) no \emph{bottom navigation}.
+  \item Liga ekran ho ViewModel liuhosi \code{ViewModelFactory}, no ViewModel ho \emph{Repository}.
+  \item Liga \emph{Repository} ho DAO no \code{OrderDatabase}; database inisializa ho \code{SeedData} (forma, tamanu, folin inísiu).
+  \item Liga \code{NewOrderViewModel} ho \code{AlarmScheduler} atu agenda alarme bainhira pedidu rai.
+  \item Liga \code{NotificationReceiver} ho \code{NotificationHelper} atu hatudu notifikasaun, no \emph{intent} notifikasaun ho \code{MainActivity} atu loke detallu pedidu. \code{BootReceiver} rejistu ona maibé agenda fali seidauk kompletu.
+  \item Halo teste integrasaun entre módulu hotu molok teste final.
+\end{enumerate}
+
+\subsection{Prototype Development}
+Protótipu dezenvolve ho abordajen \emph{iterative} liuhosi \emph{feature branch} Git (ezemplu: \code{feature/clientlistscreen}, \code{feature/navigation}): ekran sira dezenvolve ida-idak, testa iha aparellu, no hadi'a bazeia ba \emph{feedback}. Interface prinsipál sira hatudu iha Figure 4.1--4.4.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}
+\includegraphics[width=0.235\linewidth]{img/dashboard.jpg} &
+\includegraphics[width=0.235\linewidth]{img/orders.jpg} &
+\includegraphics[width=0.235\linewidth]{img/schedule.jpg} &
+\includegraphics[width=0.235\linewidth]{img/clientDetail.jpg} \\[3pt]
+{\scriptsize\itshape Figure 4.1 Dashboard} & {\scriptsize\itshape Figure 4.2 Orders} & {\scriptsize\itshape Figure 4.3 Schedule} & {\scriptsize\itshape Figure 4.4 Detallu Kliente}
+\end{tabular}
+\figcap{Figure 4.1--4.4 -- Interface prinsipál Cake Order Management App.}
+\end{figure}
+
+\begin{tbl}{|L{3cm}|Y|}
+\hdr{Figura} & \hdr{Deskrisaun} \tr
+Figure 4.1 & Dashboard: sumáriu pedidu, pedidu prontu, total kliente, no rekolla tuir mai \tr
+Figure 4.2 & Lista pedidu ho \emph{search bar}, filtru estadu, no botaun troka estadu \tr
+Figure 4.3 & Skedula: kalendáriu no pedidu tuir data entrega \tr
+Figure 4.4 & Detallu kliente no istória pedidu kliente \tr
+\end{tbl}
+\textbf{Dashboard} (Figure 4.1) hatudu sumáriu rápidu: pedidu loron ohin, pedidu pendente, pedidu prontu, total kliente, total reseita, no lista pedidu tuir mai. Númeru sira ne'e husi \emph{query} \code{COUNT} no \code{SUM} iha database. \textbf{Orders} (Figure 4.2) hatudu pedidu ho foto bolu, títulu, data/oras entrega, \emph{badge} estadu, no botaun atu troka ba estadu tuir mai; iha \emph{search bar} no \emph{filter chip} (Pendente, Prosesu, Prontu, Kompletu). \textbf{Schedule} (Figure 4.3) hatudu kalendáriu ho marka iha data ne'ebé iha pedidu, no lista entrega ba data ne'ebé hili. \textbf{Detallu Kliente} (Figure 4.4) hatudu kontaktu kliente (telefone, enderesu, nota) no istória pedidu. Form kria pedidu foun halo iha pasu: hili kliente, aumenta bolu, no aumenta tier ho \emph{color picker} no folin automátiku iha ekran separadu.
+
+\kapitulu{TESTING AND RESULTS}
+\emph{Nota: koluna ``Rezultadu real'' no númeru performance iha kapítulu ne'e tenke troka ho rezultadu teste ne'ebé hakerek-na'in halo duni.}
+
+\subsection{Testing Methodology}
+Teste halo ho metodu tuirmai:
+\begin{itemize}
+  \item \textbf{Unit testing (JUnit):} teste lójika individuál -- kalkulasaun total folin (\code{OrderDraftTest}), transisaun estadu pedidu (\code{OrderStatusTest}), no buka folin (\code{PricingLogicTest}).
+  \item \textbf{Black-box testing:} teste funsaun aplikasaun tuir input/output iha aparellu, la hare kódigu.
+  \item \textbf{Integration testing:} teste interasaun entre ekran, ViewModel, database, no alarme.
+  \item \textbf{User Acceptance Testing (UAT):} utilizadór reál (na'i-bolu) koko aplikasaun ba pedidu loron-loron.
+\end{itemize}
+Ambiente teste: telemovel Android [modelu/versaun] no emulador Android Studio. \emph{Unit test} halo ho \code{./gradlew test} iha JVM lokál, no teste funsionál halo manuál iha aparellu.
+
+\minor{Unit test iha repozitóriu}
+\begin{tbl}{|L{3.4cm}|Y|L{2.2cm}|}
+\hdr{Klase teste} & \hdr{Kazu teste} & \hdr{Rezultadu real} \tr
+\code{OrderDraftTest} & \code{calculateTotal} ho bolu no tier barak; ho lista bolu mamuk; ho bolu ne'ebé la iha tier & [Pass/Fail] \tr
+\code{OrderStatusTest} & Transisaun \code{nextStatus()} (\code{PENDING} $\rightarrow$ \code{IN\_PROGRESS} $\rightarrow$ \code{READY} $\rightarrow$ \code{COMPLETED}); estadu final la iha \code{nextStatus} & [Pass/Fail] \tr
+\code{PricingLogicTest} & \code{getPriceFor} fila folin loos husi \code{price\_table} (ezemplu Circle 8 inches = 45.0) & [Pass/Fail] \tr
+\end{tbl}
+
+\needspace{16\baselineskip}
+\subsection{Functional Testing}
+\tabcap{Table 5.1 -- Rezultadu Teste Funsionál}
+\begin{tbl}{|L{1.1cm}|L{3.2cm}|L{3.1cm}|Y|L{2.0cm}|}
+\hdr{ID} & \hdr{Kazu teste} & \hdr{Input} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
+T-01 & Kria kliente foun & Naran, telefone, enderesu & Kliente rai no hatudu iha lista & [Pass/Fail] \tr
+T-02 & Kria kliente ho naran mamuk & Naran mamuk & Validasaun rejeita & [Pass/Fail] \tr
+T-03 & Kria pedidu ho bolu ida no tier ida & Kliente, data entrega, forma, tamanu, kor & Pedidu rai ho estadu PENDING & [Pass/Fail] \tr
+T-04 & Kalkula folin tier barak & Tier 2 (forma/tamanu diferente) & Total = soma folin tier hotu & [Pass/Fail] \tr
+T-05 & Folin \emph{snapshot} & Muda tabela folin depois pedidu kria & Folin pedidu antigu la muda & [Pass/Fail] \tr
+T-06 & Troka estadu pedidu & Klik \emph{Komesa Baking} & PENDING $\rightarrow$ IN\_PROGRESS $\rightarrow$ READY $\rightarrow$ COMPLETED & [Pass/Fail] \tr
+T-07 & Buka no filtra pedidu & Teksu no filtru estadu & Lista hatudu pedidu ne'ebé tuir & [Pass/Fail] \tr
+T-08 & Edita pedidu & Muda data entrega & Dadus no alarme atualiza & [Pass/Fail] \tr
+T-09 & Hamoos pedidu/kliente & Hili rejistu & Dadus hamoos (\emph{cascade}) & [Pass/Fail] \tr
+T-10 & Hare pedidu iha Skedula & Hili data iha kalendáriu & Pedidu data ne'e hatudu & [Pass/Fail] \tr
+\end{tbl}
+
+\subsection{Hardware Testing}
+Teste aparellu no notifikasaun:
+\begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|L{2.0cm}|}
+\hdr{Aspetu} & \hdr{Metodu} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
+Alarme minutu 30 molok & Kria pedidu ho entrega ba minutu 31 tuir mai & Notifikasaun hatudu minutu 30 molok & [ \hspace{0.8em} ] \tr
+Alarme iha oras entrega & Hein to'o oras entrega & Notifikasaun ``prontu atu entrega'' hatudu & [ \hspace{0.8em} ] \tr
+\emph{Restart} aparellu & \emph{Restart} telemovel ho alarme pendente & \code{BootReceiver} simu \emph{broadcast}; agenda fali seidauk implementa (limitasaun koñesidu) & [ \hspace{0.8em} ] \tr
+\emph{Tap} notifikasaun & \emph{Tap} notifikasaun molok entrega & Aplikasaun loke ekran Detallu Pedidu ba pedidu ne'e & [ \hspace{0.8em} ] \tr
+Permisaun notifikasaun & Nega permisaun & Aplikasaun la \emph{crash}; fila ba alarme janela & [ \hspace{0.8em} ] \tr
+Modu \emph{offline} & Hapara internet no uza aplikasaun & Funsaun hotu servisu normal & [ \hspace{0.8em} ] \tr
+\end{tbl}
+
+\subsection{Software Testing}
+\begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|L{2.0cm}|}
+\hdr{Aspetu} & \hdr{Metodu} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
+\emph{Unit test} & Halo \code{./gradlew test} & Teste \code{OrderDraftTest}, \code{OrderStatusTest}, \code{PricingLogicTest} hotu pasa & [ \hspace{0.8em} ] \tr
+Integridade database & Hamoos kliente ho pedidu & Pedidu, bolu, no tier relasionadu hamoos & [ \hspace{0.8em} ] \tr
+Tabela folin & Aumenta, edita, no hamoos folin iha ekran Tabela Folin & Pedidu foun uza folin foun; pedidu antigu la muda & [ \hspace{0.8em} ] \tr
+Tema & Troka \emph{theme mode} (\emph{light/dark}) & Teksu no kor ajusta loos & [ \hspace{0.8em} ] \tr
+Kompatibilidade Android & Android 8 to'o versaun foun & Layout no funsaun hanesan & [ \hspace{0.8em} ] \tr
+\end{tbl}
+
+\subsection{Results and Analysis}
+Tabela komparasaun entre metodu livru kadernu no aplikasaun (Table 5.2) -- hatama ho dadus medisaun reál:
+\tabcap{Table 5.2 -- Rezultadu Teste Performance}
+\begin{tbl}{|Y|L{2.9cm}|L{2.9cm}|L{2.2cm}|}
+\hdr{Atividade} & \hdr{Livru (média)} & \hdr{Aplikasaun (média)} & \hdr{Diferensa} \tr
+Buka pedidu ida & [\_\_ minutu] & [\_\_ segundu] & [\_\_] \tr
+Rejistu pedidu foun & [\_\_ minutu] & [\_\_ minutu] & [\_\_] \tr
+Kalkula folin bolu ho tier barak & [\_\_ minutu] & [\_\_ segundu] & [\_\_] \tr
+Sala iha folin/detallu pedidu & [\_\_ \%] & [\_\_ \%] & [\_\_] \tr
+\end{tbl}
+\textbf{Análize:} hafoin kompleta tabela, deskreve (1) kazu teste hira mak pasa no falla husi total, (2) kauza ba kazu ne'ebé falla no oinsá atu hadi'a, (3) kompara rezultadu ho objetivu iha 1.4.
+
+Atu hetan dadus komparasaun ne'ebé válidu, sujere: hili pedidu amostra hanesan (ezemplu 10 pedidu) no mede tempu ho kronómetru ba metodu livru no ba aplikasaun; hala'o medisaun dala hira no foti média; no hatudu mós númeru sala folin ka detallu bolu ne'ebé hetan durante periodu teste. Rezultadu ne'e hatudu se kalkulasaun folin automátiku no pesquiza lais ajuda duni na'i-bolu.
+
+\subsection{Discussion and Limitations}
+\begin{itemize}
+  \item Aplikasaun atinje objetivu iha prosesu rejistu pedidu, kalkulasaun folin, no lembrete se rezultadu teste hatudu katak funsaun prinsipál hotu pasa.
+  \item Teste halo ho utilizadór no aparellu limitadu, tanba ne'e rezultadu bele la hanesan iha aparellu ho fabrikante no versaun Android seluk.
+  \item Alarme \emph{exact} depende ba permisaun no polítika \emph{battery optimization} husi fabrikante aparellu; ida-ne'e bele afeta pontualidade notifikasaun.
+  \item Dadus rai iha aparellu deit; \emph{backup/restore} seidauk ativu, tanba ne'e se aparellu lakon dadus bele lakon.
+  \item \code{BootReceiver} seidauk agenda fali alarme depois \emph{restart}, tanba ne'e pedidu ho alarme pendente bele la hetan notifikasaun se aparellu \emph{restart} molok entrega.
+  \item Toggle \emph{Enable Notifications} iha Settings seidauk rai preferénsia, no botaun \emph{View all} iha Dashboard seidauk iha aksaun (TODO iha kódigu).
+\end{itemize}
+
+\kapitulu{CONCLUSION AND RECOMMENDATIONS}
+
+\subsection{Conclusion}
+Projetu ne'e harii ona \textbf{Cake Order Management App}, aplikasaun Android ne'ebé rai dadus kliente, pedidu, bolu, no tier iha database Room lokál, kalkula folin automátiku husi tabela folin, no hatudu notifikasaun alarme molok entrega. Ho arkitetura MVVM no serbisu \emph{offline}, aplikasaun responde ba problema livru kadernu ne'ebé identifika ona iha Kapítulu I: dadus lakon, kalkulasaun folin ho liman, detallu bolu la estruturadu, no la iha lembrete.
+
+\subsection{Project Achievements}
+\begin{itemize}
+  \item Análize rekizitu no dezeñu sistema kompletu (arkitetura MVVM, flowchart, estadu pedidu, ERD).
+  \item Implementasaun módulu Dashboard, Kliente, Pedidu (bolu no tier), Tabela Folin, Skedula, no Konfigurasaun.
+  \item Kalkulasaun folin automátiku ho \emph{snapshot} folin iha tier.
+  \item Notifikasaun alarme (minutu 30 molok no oras entrega) ho \emph{tap} notifikasaun loke detallu pedidu.
+  \item \emph{Unit test} ba lójika folin no estadu pedidu.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item Aplikasaun ba Android deit no ba utilizadór ida; la iha \emph{login} no sinkronizasaun \emph{cloud}.
+  \item Seidauk iha módulu pagamentu, rezumu reseita fulan-fulan, no esporta PDF.
+  \item \emph{Backup/restore} no seleksaun lian seidauk ativu, no \code{BootReceiver} seidauk agenda fali alarme depois \emph{restart}.
+  \item Teste halo ho aparellu no utilizadór limitadu.
+  \item Interface limitadu ba Tetun/Inglés.
+\end{itemize}
+
+\subsection{Future Recommendations}
+\begin{enumerate}
+  \item Kompleta \code{BootReceiver} atu agenda fali alarme pedidu ne'ebé seidauk liu depois \emph{restart}, no ativa \emph{backup/restore} no seleksaun lian.
+  \item Aumenta \emph{quick-send} WhatsApp ba kliente no esporta rezumu pedidu ba PDF/imajen.
+  \item Aumenta rezumu reseita fulan-fulan bazeia ba pedidu kompletu.
+  \item Aumenta regra notifikasaun tuir tipu bolu (ezemplu bolu kazamentu hahú dias barak molok) ho konfigurasaun dias molok.
+  \item Aumenta estadu pagamentu iha pedidu no \emph{backup} \emph{cloud} automátiku.
+  \item Dezenvolve versaun iOS ka \emph{multi-platform} no suporta uza-na'in barak.
+  \item Halo teste otomátiku liu tan (\emph{UI test} ho Compose) no teste iha aparellu barak.
+\end{enumerate}
+% ======================= REFERENCES AND APPENDICES =======================
+\fronthead{REFERENCES AND APPENDICES}
+\addcontentsline{toc}{subsection}{Bibliografia}
+\addcontentsline{toc}{subsection}{Source Code}
+\addcontentsline{toc}{subsection}{Dokumentasaun projetu}
+\addcontentsline{toc}{subsection}{Fotografias protótipu}
+\addcontentsline{toc}{subsection}{Rezultadu teste}
+
+\minor{Bibliografia}
+\emph{Hakerek-na'in tenke hatama referénsia ne'ebé uza duni (formatu APA ka formatu instituisaun). Modelu:}
+\begin{itemize}[leftmargin=1.2cm,itemsep=3pt]
+  \item {[Apelidu, Inisial.]} ([Tinan]). \emph{[Titulu livru]}. [Editora].
+  \item {[Apelidu, Inisial.]} ([Tinan]). [Titulu artigu]. \emph{[Naran jornál]}, [vol.(nú.)], [pájina].
+  \item Android Developers. \emph{Jetpack Compose}. \url{https://developer.android.com/jetpack/compose}
+  \item Android Developers. \emph{Room Persistence Library}. \url{https://developer.android.com/training/data-storage/room}
+  \item Android Developers. \emph{Schedule alarms}. \url{https://developer.android.com/develop/background-work/services/alarms}
+  \item Kotlin Documentation. \url{https://kotlinlang.org/docs/home.html}
+  \item Noro18. \emph{CakeOrder} (kódigu fonte). \url{https://github.com/Noro18/CakeOrder}
+\end{itemize}
+
+\minor{Source Code}
+Kódigu kompletu (fail \code{.kt}, \code{.xml}, \code{.kts}) rai iha repozitóriu GitHub \url{https://github.com/Noro18/CakeOrder}; estrutura hatudu iha 4.3 no ezemplu iha 4.4.
+
+\minor{Dokumentasaun projetu}
+Inklui: ERD, diagrama arkitetura, flowchart, \emph{requirements} husi entrevista ho utilizadór, no dokumentu iha pasta \code{docs/} (ARCHITECTURE, DATABASE, CHANGELOG).
+
+\minor{Fotografias protótipu}
+Hatama \emph{screenshot} Dashboard, Orders, Form Pedidu Foun, Schedule, Clients, no Settings (Figure 4.1--4.4 no \emph{screenshot} adisionál).
+
+\minor{Rezultadu teste}
+Hatama tabela teste kompletu (T-01 to T-10 no sira seluk), rezultadu \code{./gradlew test}, \emph{screenshot} notifikasaun, no rezultadu UAT husi utilizadór.
+
+\end{document}

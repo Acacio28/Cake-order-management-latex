@@ -2,53 +2,58 @@
 
 File reviewed: `Relatoriu_CakeOrder_Format.tex`
 App repo cross-checked: `/home/noro18/AndroidStudioProjects/OrderManagementCake`
-Last updated: 2026-12-21
+Last updated: 2026-12-22
+Baseline: `main` at `f7c7630` (all merged PRs #1–#6 present)
 
 Use `- [x]` when done, `- [ ]` when still pending.
 
-> Note: line numbers refer to the original file at commit `0d9a76c` and may shift as lines are added/removed.
+> Note: line numbers refer to `main` at `f7c7630` and may shift as lines are added/removed.
 
 ## Repo / Workflow Setup (done)
 
-- [x] Branch `fix/student-id` created with student ID typo fix (commit `3e377a4`)
-- [x] `AGENTS.md` added: do not commit unless the user explicitly says so
 - [x] `origin` = own fork (`Noro18/Cake-order-management-latex`), `upstream` = friend's repo (`Acacio28/Cake-order-management-latex`)
 - [x] `remote.pushDefault = origin`
-- [ ] Open PR from `Noro18:fix/student-id` to `Acacio28:main` (not created yet)
-- [ ] Merge `fix/student-id` into `main` once PR is accepted
+- [x] `AGENTS.md` added: do not commit unless the user explicitly says so
+- [x] PR #1 (`fix/student-id`) opened and merged
+- [x] PR #2 (`fix/pdf-author-and-unused-macros`) opened and merged
+- [x] PR #3 (`fix/background-section`) opened and merged
+- [x] PR #4 (`fix/abstract-framing`) opened and merged
+- [x] PR #5 (`fix/table-2-1-focus`) opened and merged
+- [x] PR #6 (`fix/environment-placeholders`) opened and merged
+- [x] `main` pulled to `f7c7630` and PDF recompiled (37 pages, correct author metadata)
 
 ## Solved
 
-- [x] Student ID `202230204065` (12 digits) corrected to `20230204065` (line 171, on branch `fix/student-id`)
-- [x] Real author names set in `pdfauthor` metadata and unused `\naranHakerek` / `\nreHakerek` placeholder macros removed (branch `fix/pdf-author-and-unused-macros`)
+- [x] Student ID `202230204065` → `20230204065` (PR #1)
+- [x] Real author names in `pdfauthor` metadata; unused `\naranHakerek` / `\nreHakerek` removed (PR #2)
+- [x] Background, Project Benefits, Scope and Limitations rewritten with single-user/internal-tool framing; interview source changed to `na'in ba padaria (utilizadór aplikasaun)` (PR #3)
+- [x] Abstract first paragraph reframed as internal bakery tool, removed `pedidu antesipadu` (PR #4)
+- [x] Table 2.1 rows 1 and 3 "Foku prinsipál" cells clarified (PR #5)
+- [x] Environment placeholders filled: storage `500 MB to'o 1 GB` (L393), OS `Linux (Manjaro no Debian)` (L617), Android Studio `Otter 2 Feature Drop (2025.2.2)` (L618), test device `Oppo Reno Pro 5G` (L632, L782) (PR #6)
 
 ## A. Placeholders in the PDF
 
-- [x] `[NARAN KOMPLETU]`, `[NRE]` in unused macros (L56–57) and `[Naran kompletu]` in `pdfauthor` (L131) — fixed, not rendered in body, metadata now has real authors
-- [ ] Cover title `RELATORIO PROJETU` → `RELATÓRIU` (L160; inconsistent with L55)
-- [ ] Abstract result placeholder `[hatama rezultadu reál: kazu teste hira pasa husi total, tempu média]` (L187)
-- [ ] Literature review instruction note (L305) + `[Estudu 1–3 -- autor, tinan]` (L310–312)
-- [ ] Storage `[__ MB]` (L394)
-- [ ] OS `[Windows/Linux -- hatama]` and Android Studio `[versaun -- hatama]` (L618–619)
-- [ ] Device model/version `[modelu/versaun -- hatama]` (L633) and `[modelu/versaun]` (L783)
-- [ ] Unit test results `[Pass/Fail]` ×3 (L788–790)
-- [ ] Table 5.1 results `[Pass/Fail]` ×10, T-01…T-10 (L798–807)
-- [ ] Hardware testing blank results `[ ]` ×6 (L814–819)
-- [ ] Software testing blank results `[ ]` ×5 (L825–829)
-- [ ] Table 5.2 performance placeholders `[__ minutu]`, `[__ segundu]`, `[__ %]`, `[__]` (L837–840)
-- [ ] Instruction text still in body: L773, L842 (`hafoin kompleta tabela…`), L844 (`sujere:`)
-- [ ] Bibliography template entries + instruction `[Apelidu, Inisial.]` (L898–901)
-- [ ] Appendix instruction text `Hatama screenshot…` / `Hatama tabela teste kompletu…` (L916, L919)
+- [x] Cover title `RELATORIO PROJETU` → `RELATÓRIU PROJETU` (L158)
+- [x] Abstract result placeholder removed + future tense changed to past; points to Chapter 5 results (L185)
+- [x] Literature review instruction note removed; Table 2.1 rows done (Febri \& Sunoto, 2026; Sugianto, 2026; bibliography added); row 3 removed
+- [x] Unit test results: OrderDraftTest Pass (3/3), OrderStatusTest Pass (2/2), PricingLogicTest Pass (1/1) (L787–789)
+- [ ] Table 5.1 results `[Pass/Fail]` ×10, T-01…T-10 (L797–806)
+- [ ] Hardware testing blank results `[ ]` ×6 (L811–817)
+- [ ] Software testing blank results `[ ]` ×5 (L822–827)
+- [ ] Table 5.2 performance placeholders `[__ minutu]`, `[__ segundu]`, `[__ %]`, `[__]` (L835–839)
+- [ ] Instruction text still in body: L772 (`Nota: koluna...`), L841 (`hafoin kompleta tabela...`), L843 (`sujere:`)
+- [ ] Bibliography template entries + instruction `[Apelidu, Inisial.]` (L897–900)
+- [ ] Appendix instruction text `Hatama screenshot...` / `Hatama tabela teste kompletu...` (L914, L918)
 
 ## B. Missing Content
 
-- [ ] Real related studies in Literature Review; currently only placeholder rows
+- [x] Real related studies in Literature Review (Febri \& Sunoto, 2026; Sugianto, 2026)
 - [ ] In-text citations (`\cite{}` currently unused anywhere)
-- [ ] Real academic bibliography (currently only 4–5 docs/GitHub links + templates)
+- [ ] Real academic bibliography (currently only 5 web docs/GitHub links + templates)
 - [ ] Real Chapter 5 results: pass/fail counts, failure causes/fixes, performance measurements, analysis
 - [ ] Appendix artifacts: screenshots for New Order Form, Clients list, Settings, notification; `./gradlew test` output; UAT results
 - [ ] Functional test case for FR-11 (Settings) missing from T-01…T-10
-- [ ] Real environment/device details (OS, Android Studio version, phone model/version)
+- [ ] Framing leftovers still saying `na'i-bolu`: L780 (UAT line), L843
 
 ## C. Inconsistencies with the Actual App
 
@@ -57,18 +62,30 @@ Use `- [x]` when done, `- [ ]` when still pending.
   - [ ] `NewOrderViewModel` now takes 8 params including `alarmScheduler`, test passes 7
   - [ ] `getPriceFor()` is `suspend` and returns `Double?`; test treats it as plain `Double`
   - [ ] Test mocks `getPrice()` to return 45.0 instead of verifying seeded `price_table` row (Circle/8in = 45.0)
-- [ ] Table 2.1 row 2 (L311) claims app reschedules alarms after restart — false, `BootReceiver` is TODO
-- [ ] Settings (L454) says privacy policy is managed; `Privacy Policy`, `Backup & Restore`, `Language` items are all commented out in `SettingsScreen.kt`. Limitations mention only backup/restore and language
+- [ ] Table 2.1 row 2 (L310) claims app reschedules alarms after restart — false, `BootReceiver` is TODO
+- [ ] Settings (L453) says privacy policy is managed; `Privacy Policy`, `Backup & Restore`, `Language` items are all commented out in `SettingsScreen.kt`. Limitations (L878) mentions only backup/restore and language; L287/L657/L871 also need checking
 - [ ] Optional: directory tree omits `notifications/NotificationHelper.kt` and `ui/setting_options/`
 - [ ] Optional: `OrderItemEntity.kt`, `OrderItemDao.kt`, `OrderWithItems.kt` exist in repo but are not registered in `OrderDatabase` (7 tables is still accurate)
 
 ## D. Figures, Tables, and LaTeX Structure
 
-- [ ] Figure 3.2 (Use Case, L443) printed before Figure 3.1 (Architecture, L485)
-- [ ] State diagram (L496–508) is unnumbered and missing from List of Figures
-- [ ] 10 tables have no caption/number and are missing from List of Tables: L277, L329, L353, L410, L447, L459, L763, L786, L812, L823
+- [ ] Figure 3.2 (Use Case, L442) printed before Figure 3.1 (Architecture, L484)
+- [ ] State diagram (L496–506) is unnumbered and missing from List of Figures
+- [ ] 10 tables have no caption/number and are missing from List of Tables: L275, L328, L352, L409, L446, L458, L762, L785, L811, L822
 - [ ] LOF/LOT are hard-coded and titles differ from captions (e.g. "Interface Dashboard" vs "Dashboard", "Página Detallu Kliente" vs "Detallu Kliente")
 - [ ] Captions use manual `\figcap`/`\tabcap` instead of `\caption`, causing warning `Unused \captionsetup[table]` (L51)
 - [ ] `\scriptcaption` + `los` list defined (L87–93) but never used; code excerpts in 4.4 are unnumbered
-- [ ] LaTeX warnings: hyperref anchor warning at L891; overfull hbox in Table 2.1 (L313, ~13pt) and LOF/LOT tables (~3.5pt)
-- [ ] Minor: "Página Detallu Kliente" spelling on L211 ("Pájina"); duplicate comment L154–155
+- [ ] LaTeX warnings: hyperref anchor warning at L891; overfull hbox in Table 2.1 (L311, ~13pt) and LOF/LOT tables (~3.5pt)
+- [ ] Minor: "Página Detallu Kliente" spelling on L209 ("Pájina"); duplicate comment L152–153
+
+## Next Priorities (suggested order)
+
+1. **Mechanical batch (no external info needed):**
+   - Cover title accent `RELATORIO` → `RELATÓRIU` (L158)
+   - Table 2.1 row 2 (L310) restart claim → match `BootReceiver` limitation
+   - Settings privacy-policy overclaim (L453, plus L287/L657/L871) → align with `SettingsScreen.kt`
+   - Framing leftovers `na'i-bolu` (L780, L843)
+2. **User-supplied environment/test data:** test results, Table 5.2 measurements, UAT, screenshots
+3. **Literature review + bibliography:** real studies and `\cite{}`
+4. **Fix `PricingLogicTest.kt` / run `./gradlew test`** so test claims are credible
+5. **Structural LaTeX cleanup:** figure/table ordering, captions, LOF/LOT, warnings

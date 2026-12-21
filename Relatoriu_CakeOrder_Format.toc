@@ -9,41 +9,41 @@
 \contentsline {subsection}{\numberline {1.4}Project Objectives}{2}{subsection.1.4}%
 \contentsline {subsection}{\numberline {1.5}Project Benefits}{3}{subsection.1.5}%
 \contentsline {subsection}{\numberline {1.6}Scope and Limitations}{3}{subsection.1.6}%
-\contentsline {section}{KAPÍTULU II -- LITERATURE REVIEW}{4}{subsection.1.6}%
-\contentsline {subsection}{\numberline {2.1}Related Studies}{4}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Basic Concepts of Computer Engineering}{4}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Hardware Components}{5}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Software and Programming}{5}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Supporting Technologies}{6}{subsection.2.5}%
-\contentsline {section}{KAPÍTULU III -- SYSTEM ANALYSIS AND DESIGN}{7}{subsection.2.5}%
-\contentsline {subsection}{\numberline {3.1}System Requirements}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Hardware Design}{9}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Software Design}{9}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}System Architecture}{11}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Flowchart and Algorithm}{12}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Database Design}{15}{subsection.3.6}%
-\contentsline {section}{KAPÍTULU IV -- IMPLEMENTATION}{17}{figure.caption.5}%
-\contentsline {subsection}{\numberline {4.1}Development Environment}{17}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Hardware Implementation}{17}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Software Implementation}{18}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Programming and Coding}{18}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}System Integration}{20}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Prototype Development}{21}{subsection.4.6}%
-\contentsline {section}{KAPÍTULU V -- TESTING AND RESULTS}{23}{figure.caption.6}%
-\contentsline {subsection}{\numberline {5.1}Testing Methodology}{23}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Functional Testing}{24}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Hardware Testing}{25}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Software Testing}{26}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Results and Analysis}{26}{subsection.5.5}%
-\contentsline {subsection}{\numberline {5.6}Discussion and Limitations}{27}{subsection.5.6}%
-\contentsline {section}{KAPÍTULU VI -- CONCLUSION AND RECOMMENDATIONS}{28}{subsection.5.6}%
-\contentsline {subsection}{\numberline {6.1}Conclusion}{28}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Project Achievements}{28}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Limitations}{28}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Future Recommendations}{28}{subsection.6.4}%
-\contentsline {section}{REFERENCES AND APPENDICES}{30}{Item.42}%
-\contentsline {subsection}{Bibliografia}{30}{section*.7}%
-\contentsline {subsection}{Source Code}{30}{section*.7}%
-\contentsline {subsection}{Dokumentasaun projetu}{30}{section*.7}%
-\contentsline {subsection}{Fotografias protótipu}{30}{section*.7}%
-\contentsline {subsection}{Rezultadu teste}{30}{section*.7}%
+\contentsline {section}{KAPÍTULU II -- LITERATURE REVIEW}{5}{subsection.1.6}%
+\contentsline {subsection}{\numberline {2.1}Related Studies}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Basic Concepts of Computer Engineering}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Hardware Components}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Software and Programming}{6}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Supporting Technologies}{7}{subsection.2.5}%
+\contentsline {section}{KAPÍTULU III -- SYSTEM ANALYSIS AND DESIGN}{8}{subsection.2.5}%
+\contentsline {subsection}{\numberline {3.1}System Requirements}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Hardware Design}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Software Design}{10}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}System Architecture}{12}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Flowchart and Algorithm}{13}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Database Design}{16}{subsection.3.6}%
+\contentsline {section}{KAPÍTULU IV -- IMPLEMENTATION}{18}{figure.caption.5}%
+\contentsline {subsection}{\numberline {4.1}Development Environment}{18}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Hardware Implementation}{18}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Software Implementation}{19}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Programming and Coding}{19}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}System Integration}{21}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Prototype Development}{22}{subsection.4.6}%
+\contentsline {section}{KAPÍTULU V -- TESTING AND RESULTS}{24}{figure.caption.6}%
+\contentsline {subsection}{\numberline {5.1}Testing Methodology}{24}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Functional Testing}{25}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Hardware Testing}{26}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Software Testing}{27}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Results and Analysis}{27}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Discussion and Limitations}{28}{subsection.5.6}%
+\contentsline {section}{KAPÍTULU VI -- CONCLUSION AND RECOMMENDATIONS}{29}{subsection.5.6}%
+\contentsline {subsection}{\numberline {6.1}Conclusion}{29}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Project Achievements}{29}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Limitations}{29}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Future Recommendations}{29}{subsection.6.4}%
+\contentsline {section}{REFERENCES AND APPENDICES}{31}{Item.42}%
+\contentsline {subsection}{Bibliografia}{31}{section*.7}%
+\contentsline {subsection}{Source Code}{31}{section*.7}%
+\contentsline {subsection}{Dokumentasaun projetu}{31}{section*.7}%
+\contentsline {subsection}{Fotografias protótipu}{31}{section*.7}%
+\contentsline {subsection}{Rezultadu teste}{31}{section*.7}%

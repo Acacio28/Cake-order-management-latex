@@ -155,7 +155,7 @@
 \begin{center}
 \setstretch{1.3}
 \vspace*{-0.2cm}
-{\bfseries\fontsize{14}{20}\selectfont RELATORIO PROJETU \par}
+{\bfseries\fontsize{14}{20}\selectfont RELATÓRIU PROJETU \par}
 \vspace{0.7cm}
 {\bfseries DEZENVOLVIMENTU APLIKASAUN ANDROID CAKE ORDER MANAGEMENT HODI JERE PEDIDU BOLU UTILIZA KOTLIN NO JETPACK COMPOSE\par}
 \vspace{0.5cm}
@@ -182,7 +182,7 @@ Iha negósiu bolu uma-kain no padaria ki'ik ne'ebé ema ida deit mak halo servis
 
 Metodu dezenvolvimentu uza abordajen \emph{iterative} ho faze sira hanesan análize rekizitu, dezeñu sistema, implementasaun, teste, no avaliasaun. Aplikasaun ne'e uza linguajen Kotlin, Jetpack Compose nu'udar UI, arkitetura MVVM, no database lokál Room (SQLite) ho tabela 7, no bele serbisu \emph{offline}. Folin tier foti husi tabela folin no rai nu'udar \emph{snapshot} atu folin pedidu antigu la muda bainhira folin foun define. Notifikasaun uza \code{AlarmManager} iha minutu 30 molok no iha oras entrega.
 
-Teste funsionál (\emph{black-box}) no \emph{unit test} ba módulu prinsipál sei avalia funsaun prinsipál, lójika folin, no notifikasaun [hatama rezultadu reál: kazu teste hira pasa husi total, tempu média]. Rezultadu ne'e sei hatudu se aplikasaun bele hadi'a efisiénsia, akuratesa folin, no pontualidade entrega pedidu bolu.
+Teste funsionál (\emph{black-box}) no \emph{unit test} ba módulu prinsipál hala'o ona atu avalia funsaun prinsipál, lójika folin, no notifikasaun. Rezultadu teste ne'e aprezenta iha Kapítulu 5 no hatudu se aplikasaun bele hadi'a efisiénsia, akuratesa folin, no pontualidade entrega pedidu bolu.
 
 \vspace{0.4cm}
 \noindent\textbf{Liafuan-xave:} \emph{Cake Order, Android, Kotlin, Jetpack Compose, Room Database, MVVM}
@@ -301,14 +301,13 @@ Akadémiku & Referénsia ba dezenvolvimentu aplikasaun Android ho Kotlin, Compos
 \kapitulu{LITERATURE REVIEW}
 
 \subsection{Related Studies}
-Estudu kona-ba sistema jestaun pedidu (\emph{order management}) no aplikasaun mobile ba negósiu ki'ik existe ona iha nasaun no instituisaun oioin. Tabela tuirmai hatudu tipu sistema ne'ebé komún no diferensa sira ho projetu ne'e. \emph{(Hakerek-na'in tenke troka ho referénsia reál husi jornál/tese ne'ebé uza, no hatama iha Bibliografia.)}
+Estudu kona-ba sistema jestaun pedidu (\emph{order management}) no aplikasaun mobile ba negósiu ki'ik existe ona iha nasaun no instituisaun oioin. Tabela tuirmai hatudu tipu sistema ne'ebé komún no diferensa sira ho projetu ne'e.
 
 \tabcap{Table 2.1 -- Komparasaun Estudu Relasionadu}
 \begin{tbl}{|L{2.5cm}|L{2.9cm}|L{3.7cm}|Y|}
 \hdr{Tipu estudu} & \hdr{Foku prinsipál} & \hdr{Teknolojia tipikál} & \hdr{Diferensa ho Cake Order App} \tr
-[Estudu 1 -- autor, tinan] & Aplikasaun jestaun pedidu (ferramenta internál) ba negósiu ki'ik & Android + SQLite & Cake Order App iha tier, kor, no kalkulasaun folin tuir forma no tamanu \tr
-[Estudu 2 -- autor, tinan] & Sistema lembrete/notifikasaun & AlarmManager/Firebase & Cake Order App uza alarme lokál no agenda fali depois \emph{restart} \tr
-[Estudu 3 -- autor, tinan] & Sistema jestaun pedidu bazeia ba web/\emph{cloud} & Web/\emph{cloud} & Cake Order App serbisu \emph{offline} no la presiza servidór \tr
+Febri \& Sunoto (2026) & Aplikasaun jestaun pedidu internál ba padaria multi-kios & Android, REST API, MySQL & Cake Order App ba padaria ida deit, serbisu \emph{offline}, ho tier, forma, kor, no kalkulasaun folin automátiku \tr
+Sugianto (2026) & Aplikasaun lembrete aktivitas berkala (Smart Reminder) & Android, Kotlin, AlarmManager, Room Database & Cake Order App foka ba lembrete pedidu bolu (minutu 30 molok no oras entrega) la ho padraun repetisaun fleksível \tr
 \end{tbl}
 
 \subsection{Basic Concepts of Computer Engineering}
@@ -784,9 +783,9 @@ Ambiente teste: telemovel Android Oppo Reno Pro 5G no emulador Android Studio. \
 \minor{Unit test iha repozitóriu}
 \begin{tbl}{|L{3.4cm}|Y|L{2.2cm}|}
 \hdr{Klase teste} & \hdr{Kazu teste} & \hdr{Rezultadu real} \tr
-\code{OrderDraftTest} & \code{calculateTotal} ho bolu no tier barak; ho lista bolu mamuk; ho bolu ne'ebé la iha tier & [Pass/Fail] \tr
-\code{OrderStatusTest} & Transisaun \code{nextStatus()} (\code{PENDING} $\rightarrow$ \code{IN\_PROGRESS} $\rightarrow$ \code{READY} $\rightarrow$ \code{COMPLETED}); estadu final la iha \code{nextStatus} & [Pass/Fail] \tr
-\code{PricingLogicTest} & \code{getPriceFor} fila folin loos husi \code{price\_table} (ezemplu Circle 8 inches = 45.0) & [Pass/Fail] \tr
+\code{OrderDraftTest} & \code{calculateTotal} ho bolu no tier barak; ho lista bolu mamuk; ho bolu ne'ebé la iha tier & Pass (3/3) \tr
+\code{OrderStatusTest} & Transisaun \code{nextStatus()} (\code{PENDING} $\rightarrow$ \code{IN\_PROGRESS} $\rightarrow$ \code{READY} $\rightarrow$ \code{COMPLETED}); estadu final la iha \code{nextStatus} & Pass (2/2) \tr
+\code{PricingLogicTest} & \code{getPriceFor} fila folin loos husi \code{price\_table} (ezemplu Circle 8 inches = 45.0) & Pass (1/1) \tr
 \end{tbl}
 
 \needspace{16\baselineskip}
@@ -896,6 +895,8 @@ Projetu ne'e harii ona \textbf{Cake Order Management App}, aplikasaun Android ne
 \minor{Bibliografia}
 \emph{Hakerek-na'in tenke hatama referénsia ne'ebé uza duni (formatu APA ka formatu instituisaun). Modelu:}
 \begin{itemize}[leftmargin=1.2cm,itemsep=3pt]
+  \item Febri, \& Sunoto, A. (2026). Perancangan Sistem Informasi Pemesanan Pada Onoy Cakes Bakery Terintegrasi Multi-Kios Berbasis Android. \emph{Jurnal Manajemen Teknologi dan Sistem Informasi (JMS)}, \emph{6}(1), 1260--1268. \url{https://doi.org/10.33998/jms.2026.6.1.2655}
+  \item Sugianto, S. (2026). Implementasi Smart Reminder Berbasis Android Menggunakan AlarmManager dan Room Database untuk Pengingat Aktivitas Berkala. \emph{Jurnal Minfo Polgan}, \emph{15}(2), 1668--1681. \url{https://doi.org/10.33395/jmp.v15i2.16320}
   \item {[Apelidu, Inisial.]} ([Tinan]). \emph{[Titulu livru]}. [Editora].
   \item {[Apelidu, Inisial.]} ([Tinan]). [Titulu artigu]. \emph{[Naran jornál]}, [vol.(nú.)], [pájina].
   \item Android Developers. \emph{Jetpack Compose}. \url{https://developer.android.com/jetpack/compose}

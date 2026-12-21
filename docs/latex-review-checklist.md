@@ -40,10 +40,10 @@ Use `- [x]` when done, `- [ ]` when still pending.
 - [x] Table 5.1 results: T-01, T-03…T-10 Pass; T-02 Fail (client saved with empty name) (L797–806)
 - [x] Hardware testing results: 5 Pass; Restart device Fail (BootReceiver rescheduling still TODO/known limitation) (L811–817)
 - [x] Software testing results: all 5 Pass (unit test 7/7; database integrity, price table, theme, Android compatibility) (L822–827)
-- [ ] Table 5.2 performance placeholders `[__ minutu]`, `[__ segundu]`, `[__ %]`, `[__]` (L835–839)
-- [ ] Instruction text still in body: L772 (`Nota: koluna...`), L841 (`hafoin kompleta tabela...`), L843 (`sujere:`)
-- [ ] Bibliography template entries + instruction `[Apelidu, Inisial.]` (L897–900)
-- [ ] Appendix instruction text `Hatama screenshot...` / `Hatama tabela teste kompletu...` (L914, L918)
+- [x] Table 5.2 performance placeholders filled: lookup ~20 s vs <1 s; recording 0.95 vs 1.28 min; price calc ~30 s vs <1 s; errors 0% vs 0% (L835–839)
+- [x] Instruction text removed: L772 note deleted; L841/L843 replaced with real analysis and methodology
+- [x] Bibliography instruction + template entries removed; real references remain
+- [x] Appendix instruction text replaced with descriptive text (Figures 4.1–4.4 and test results summary)
 
 ## B. Missing Content
 

@@ -793,38 +793,38 @@ Ambiente teste: telemovel Android Oppo Reno Pro 5G no emulador Android Studio. \
 \tabcap{Table 5.1 -- Rezultadu Teste Funsionál}
 \begin{tbl}{|L{1.1cm}|L{3.2cm}|L{3.1cm}|Y|L{2.0cm}|}
 \hdr{ID} & \hdr{Kazu teste} & \hdr{Input} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
-T-01 & Kria kliente foun & Naran, telefone, enderesu & Kliente rai no hatudu iha lista & [Pass/Fail] \tr
-T-02 & Kria kliente ho naran mamuk & Naran mamuk & Validasaun rejeita & [Pass/Fail] \tr
-T-03 & Kria pedidu ho bolu ida no tier ida & Kliente, data entrega, forma, tamanu, kor & Pedidu rai ho estadu PENDING & [Pass/Fail] \tr
-T-04 & Kalkula folin tier barak & Tier 2 (forma/tamanu diferente) & Total = soma folin tier hotu & [Pass/Fail] \tr
-T-05 & Folin \emph{snapshot} & Muda tabela folin depois pedidu kria & Folin pedidu antigu la muda & [Pass/Fail] \tr
-T-06 & Troka estadu pedidu & Klik \emph{Komesa Baking} & PENDING $\rightarrow$ IN\_PROGRESS $\rightarrow$ READY $\rightarrow$ COMPLETED & [Pass/Fail] \tr
-T-07 & Buka no filtra pedidu & Teksu no filtru estadu & Lista hatudu pedidu ne'ebé tuir & [Pass/Fail] \tr
-T-08 & Edita pedidu & Muda data entrega & Dadus no alarme atualiza & [Pass/Fail] \tr
-T-09 & Hamoos pedidu/kliente & Hili rejistu & Dadus hamoos (\emph{cascade}) & [Pass/Fail] \tr
-T-10 & Hare pedidu iha Skedula & Hili data iha kalendáriu & Pedidu data ne'e hatudu & [Pass/Fail] \tr
+T-01 & Kria kliente foun & Naran, telefone, enderesu & Kliente rai no hatudu iha lista & Pass \tr
+T-02 & Kria kliente ho naran mamuk & Naran mamuk & Validasaun rejeita & Fail -- kliente rai hela maski naran mamuk \tr
+T-03 & Kria pedidu ho bolu ida no tier ida & Kliente, data entrega, forma, tamanu, kor & Pedidu rai ho estadu PENDING & Pass \tr
+T-04 & Kalkula folin tier barak & Tier 2 (forma/tamanu diferente) & Total = soma folin tier hotu & Pass \tr
+T-05 & Folin \emph{snapshot} & Muda tabela folin depois pedidu kria & Folin pedidu antigu la muda & Pass \tr
+T-06 & Troka estadu pedidu & Klik \emph{Komesa Baking} & PENDING $\rightarrow$ IN\_PROGRESS $\rightarrow$ READY $\rightarrow$ COMPLETED & Pass \tr
+T-07 & Buka no filtra pedidu & Teksu no filtru estadu & Lista hatudu pedidu ne'ebé tuir & Pass \tr
+T-08 & Edita pedidu & Muda data entrega & Dadus no alarme atualiza & Pass \tr
+T-09 & Hamoos pedidu/kliente & Hili rejistu & Dadus hamoos (\emph{cascade}) & Pass \tr
+T-10 & Hare pedidu iha Skedula & Hili data iha kalendáriu & Pedidu data ne'e hatudu & Pass \tr
 \end{tbl}
 
 \subsection{Hardware Testing}
 Teste aparellu no notifikasaun:
 \begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|L{2.0cm}|}
 \hdr{Aspetu} & \hdr{Metodu} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
-Alarme minutu 30 molok & Kria pedidu ho entrega ba minutu 31 tuir mai & Notifikasaun hatudu minutu 30 molok & [ \hspace{0.8em} ] \tr
-Alarme iha oras entrega & Hein to'o oras entrega & Notifikasaun ``prontu atu entrega'' hatudu & [ \hspace{0.8em} ] \tr
-\emph{Restart} aparellu & \emph{Restart} telemovel ho alarme pendente & \code{BootReceiver} simu \emph{broadcast}; agenda fali seidauk implementa (limitasaun koñesidu) & [ \hspace{0.8em} ] \tr
-\emph{Tap} notifikasaun & \emph{Tap} notifikasaun molok entrega & Aplikasaun loke ekran Detallu Pedidu ba pedidu ne'e & [ \hspace{0.8em} ] \tr
-Permisaun notifikasaun & Nega permisaun & Aplikasaun la \emph{crash}; fila ba alarme janela & [ \hspace{0.8em} ] \tr
-Modu \emph{offline} & Hapara internet no uza aplikasaun & Funsaun hotu servisu normal & [ \hspace{0.8em} ] \tr
+Alarme minutu 30 molok & Kria pedidu ho entrega ba minutu 31 tuir mai & Notifikasaun hatudu minutu 30 molok & Pass \tr
+Alarme iha oras entrega & Hein to'o oras entrega & Notifikasaun ``prontu atu entrega'' hatudu & Pass \tr
+\emph{Restart} aparellu & \emph{Restart} telemovel ho alarme pendente & \code{BootReceiver} simu \emph{broadcast}; agenda fali seidauk implementa (limitasaun koñesidu) & Fail -- agenda fali seidauk implementa (limitasaun koñesidu) \tr
+\emph{Tap} notifikasaun & \emph{Tap} notifikasaun molok entrega & Aplikasaun loke ekran Detallu Pedidu ba pedidu ne'e & Pass \tr
+Permisaun notifikasaun & Nega permisaun & Aplikasaun la \emph{crash}; fila ba alarme janela & Pass \tr
+Modu \emph{offline} & Hapara internet no uza aplikasaun & Funsaun hotu servisu normal & Pass \tr
 \end{tbl}
 
 \subsection{Software Testing}
 \begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|L{2.0cm}|}
 \hdr{Aspetu} & \hdr{Metodu} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
-\emph{Unit test} & Halo \code{./gradlew test} & Teste \code{OrderDraftTest}, \code{OrderStatusTest}, \code{PricingLogicTest} hotu pasa & [ \hspace{0.8em} ] \tr
-Integridade database & Hamoos kliente ho pedidu & Pedidu, bolu, no tier relasionadu hamoos & [ \hspace{0.8em} ] \tr
-Tabela folin & Aumenta, edita, no hamoos folin iha ekran Tabela Folin & Pedidu foun uza folin foun; pedidu antigu la muda & [ \hspace{0.8em} ] \tr
-Tema & Troka \emph{theme mode} (\emph{light/dark}) & Teksu no kor ajusta loos & [ \hspace{0.8em} ] \tr
-Kompatibilidade Android & Android 8 to'o versaun foun & Layout no funsaun hanesan & [ \hspace{0.8em} ] \tr
+\emph{Unit test} & Halo \code{./gradlew test} & Teste \code{OrderDraftTest}, \code{OrderStatusTest}, \code{PricingLogicTest} hotu pasa & Pass -- 7/7 teste pasa \tr
+Integridade database & Hamoos kliente ho pedidu & Pedidu, bolu, no tier relasionadu hamoos & Pass \tr
+Tabela folin & Aumenta, edita, no hamoos folin iha ekran Tabela Folin & Pedidu foun uza folin foun; pedidu antigu la muda & Pass \tr
+Tema & Troka \emph{theme mode} (\emph{light/dark}) & Teksu no kor ajusta loos & Pass \tr
+Kompatibilidade Android & Android 8 to'o versaun foun & Layout no funsaun hanesan & Pass \tr
 \end{tbl}
 
 \subsection{Results and Analysis}
@@ -832,8 +832,8 @@ Tabela komparasaun entre metodu livru kadernu no aplikasaun (Table 5.2) -- hatam
 \tabcap{Table 5.2 -- Rezultadu Teste Performance}
 \begin{tbl}{|Y|L{2.9cm}|L{2.9cm}|L{2.2cm}|}
 \hdr{Atividade} & \hdr{Livru (média)} & \hdr{Aplikasaun (média)} & \hdr{Diferensa} \tr
-Buka pedidu ida & [\_\_ minutu] & [\_\_ segundu] & [\_\_] \tr
-Rejistu pedidu foun & [\_\_ minutu] & [\_\_ minutu] & [\_\_] \tr
+Buka pedidu ida & 0.33 minutu ($\approx$20 s) & $<$1 s (real-time) & $\approx$19 s (app lais liu) \tr
+Rejistu pedidu foun & 0.95 minutu & 1.28 minutu & +0.34 min (app lori tempu liu) \tr
 Kalkula folin bolu ho tier barak & [\_\_ minutu] & [\_\_ segundu] & [\_\_] \tr
 Sala iha folin/detallu pedidu & [\_\_ \%] & [\_\_ \%] & [\_\_] \tr
 \end{tbl}

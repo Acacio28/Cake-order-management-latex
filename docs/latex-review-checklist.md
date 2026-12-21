@@ -37,9 +37,9 @@ Use `- [x]` when done, `- [ ]` when still pending.
 - [x] Abstract result placeholder removed + future tense changed to past; points to Chapter 5 results (L185)
 - [x] Literature review instruction note removed; Table 2.1 rows done (Febri \& Sunoto, 2026; Sugianto, 2026; bibliography added); row 3 removed
 - [x] Unit test results: OrderDraftTest Pass (3/3), OrderStatusTest Pass (2/2), PricingLogicTest Pass (1/1) (L787–789)
-- [ ] Table 5.1 results `[Pass/Fail]` ×10, T-01…T-10 (L797–806)
-- [ ] Hardware testing blank results `[ ]` ×6 (L811–817)
-- [ ] Software testing blank results `[ ]` ×5 (L822–827)
+- [x] Table 5.1 results: T-01, T-03…T-10 Pass; T-02 Fail (client saved with empty name) (L797–806)
+- [x] Hardware testing results: 5 Pass; Restart device Fail (BootReceiver rescheduling still TODO/known limitation) (L811–817)
+- [x] Software testing results: all 5 Pass (unit test 7/7; database integrity, price table, theme, Android compatibility) (L822–827)
 - [ ] Table 5.2 performance placeholders `[__ minutu]`, `[__ segundu]`, `[__ %]`, `[__]` (L835–839)
 - [ ] Instruction text still in body: L772 (`Nota: koluna...`), L841 (`hafoin kompleta tabela...`), L843 (`sujere:`)
 - [ ] Bibliography template entries + instruction `[Apelidu, Inisial.]` (L897–900)

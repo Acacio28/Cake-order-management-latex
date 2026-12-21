@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.21)  22 DEC 2026 00:56
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.21)  22 DEC 2026 01:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1158,16 +1158,16 @@ Overfull \hbox (3.92757pt too wide) in paragraph at lines 806--806
 \TU/LiberationSerif(0)/m/n/10.95 IN_PROGRESS 
  []
 
-[25] [26] [27] [28]
+[25] [26] [27] [28] [29]
 Underfull \hbox (badness 1622) in paragraph at lines 880--881
 []\TU/LiberationSerif(0)/m/n/12 Aumenta \TU/LiberationSerif(0)/m/it/12 quick-se
 nd \TU/LiberationSerif(0)/m/n/12 WhatsApp ba kliente no esporta rezumu pedidu b
 a
  []
 
-[29
+[30
 
-] [30]
+] [31]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 889.
@@ -1191,7 +1191,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 899--900
 e untuk
  []
 
-[31
+[32
 
 ]
 Underfull \hbox (badness 2111) in paragraph at lines 919--920
@@ -1203,7 +1203,7 @@ ira seluk), rezultadu
 Package caption Warning: Unused \captionsetup[table] on input line 51.
 See the caption package documentation for explanation.
 
-[32] (./Relatoriu_CakeOrder_Format.aux)
+[33] (./Relatoriu_CakeOrder_Format.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1213,12 +1213,12 @@ ged.
 (rerunfilecheck)             Checksum: 0123CA37D45C1381FB4AB5582F3D0D20;8100.
  ) 
 Here is how much of TeX's memory you used:
- 26718 strings out of 470191
- 555945 string characters out of 5479696
- 1015866 words of memory out of 5000000
- 54878 multiletter control sequences out of 15000+600000
+ 26720 strings out of 470191
+ 555988 string characters out of 5479696
+ 1015915 words of memory out of 5000000
+ 54880 multiletter control sequences out of 15000+600000
  632085 words of font info for 97 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  84i,17n,94p,904b,1098s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Relatoriu_CakeOrder_Format.pdf (38 pages).
+Output written on Relatoriu_CakeOrder_Format.pdf (39 pages).

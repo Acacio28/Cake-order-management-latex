@@ -391,7 +391,7 @@ FR-11 & Konfigurasaun: tema (\emph{dark mode}), tabela folin, ajuda, no polítik
 \hdr{Kategoria} & \hdr{Espesifikasaun} \tr
 Sistema operasionál (utilizadór) & Android 8.0 (API 26) ka liu; \emph{target} API 36 \tr
 Aparellu & Telemovel/tablet Android ho ekran \emph{touch} \tr
-Storage & Espasu livre ba database no foto bolu [\_\_ MB] \tr
+Storage & Espasu livre ba database no foto bolu 500 MB to'o 1 GB \tr
 Permisaun aplikasaun & \code{POST\_NOTIFICATIONS} (husu iha \emph{runtime} Android 13+), \code{SCHEDULE\_EXACT\_ALARM}, \code{RECEIVE\_BOOT\_COMPLETED} \tr
 Ferramenta dezenvolvimentu & Android Studio, JDK 11, Gradle (AGP 8.13.2), Kotlin 2.0.21 \tr
 \end{tbl}
@@ -615,8 +615,8 @@ Bainhira database kria dahuluk, \code{SeedData} (via \code{PrepopulateCallback})
 \tabcap{Table 4.1 -- Ferramenta Dezenvolvimentu}
 \begin{tbl}{|L{3.4cm}|L{4.6cm}|Y|}
 \hdr{Ferramenta} & \hdr{Versaun/Detalle} & \hdr{Funsaun} \tr
-Sistema operasionál & [Windows/Linux -- hatama] & Plataforma dezenvolvimentu \tr
-Android Studio & [versaun -- hatama] & IDE dezenvolvimentu \tr
+Sistema operasionál & Linux (Manjaro no Debian) & Plataforma dezenvolvimentu \tr
+Android Studio & Otter 2 Feature Drop (2025.2.2) & IDE dezenvolvimentu \tr
 Kotlin & 2.0.21 & Linguajen programasaun \tr
 Android Gradle Plugin & 8.13.2 & \emph{Build} aplikasaun \tr
 Android SDK & compileSdk 36, minSdk 26, targetSdk 36 & Nivel API Android \tr
@@ -630,7 +630,7 @@ Git / GitHub & Repozitóriu \texttt{Noro18/CakeOrder} & Kontrolu versaun \tr
 \subsection{Hardware Implementation}
 Implementasaun \emph{hardware} limita ba uza kapasidade aparellu Android. Notifikasaun implementa ho \code{AlarmManager}: \code{AlarmSchedulerImpl} uza \code{setExactAndAllowWhileIdle} atu alarme to'o iha tempu loos maske aparellu iha modu \emph{idle}. Se permisaun alarme \emph{exact} la fó (Android 12+), sistema fila ba \code{setWindow} ho janela minutu 10. Alarme ida-idak agenda ho \code{PendingIntent} (\code{FLAG\_IMMUTABLE}) ho \code{requestCode} uniku husi \code{orderId}, ho prefiksu \code{E\_} ba alarme oras entrega no \code{W\_} ba alarme minutu 30 molok.
 
-Bainhira alarme to'o, \code{NotificationReceiver} simu \emph{broadcast} no \code{NotificationHelper} hatudu notifikasaun iha \emph{channel} \code{ORDER\_REMINDERS\_CHANNEL}. Bainhira utilizadór \emph{tap} notifikasaun, \code{MainActivity} lee \code{orderId} husi \emph{intent} no navega ba ekran Detallu Pedidu. Iha Android 13+, \code{MainActivity} husu permisaun \code{POST\_NOTIFICATIONS} iha \emph{runtime}. \code{BootReceiver} rejistu ona iha \emph{manifest} ba \code{BOOT\_COMPLETED}, maibé lójika atu agenda fali alarme depois \emph{restart} seidauk implementa (TODO iha kódigu). Aplikasaun testa iha aparellu Android [modelu/versaun -- hatama].
+Bainhira alarme to'o, \code{NotificationReceiver} simu \emph{broadcast} no \code{NotificationHelper} hatudu notifikasaun iha \emph{channel} \code{ORDER\_REMINDERS\_CHANNEL}. Bainhira utilizadór \emph{tap} notifikasaun, \code{MainActivity} lee \code{orderId} husi \emph{intent} no navega ba ekran Detallu Pedidu. Iha Android 13+, \code{MainActivity} husu permisaun \code{POST\_NOTIFICATIONS} iha \emph{runtime}. \code{BootReceiver} rejistu ona iha \emph{manifest} ba \code{BOOT\_COMPLETED}, maibé lójika atu agenda fali alarme depois \emph{restart} seidauk implementa (TODO iha kódigu). Aplikasaun testa iha aparellu Android Oppo Reno Pro 5G.
 
 \subsection{Software Implementation}
 Estrutura diretóriu projetu (MVVM):
@@ -780,7 +780,7 @@ Teste halo ho metodu tuirmai:
   \item \textbf{Integration testing:} teste interasaun entre ekran, ViewModel, database, no alarme.
   \item \textbf{User Acceptance Testing (UAT):} utilizadór reál (na'i-bolu) koko aplikasaun ba pedidu loron-loron.
 \end{itemize}
-Ambiente teste: telemovel Android [modelu/versaun] no emulador Android Studio. \emph{Unit test} halo ho \code{./gradlew test} iha JVM lokál, no teste funsionál halo manuál iha aparellu.
+Ambiente teste: telemovel Android Oppo Reno Pro 5G no emulador Android Studio. \emph{Unit test} halo ho \code{./gradlew test} iha JVM lokál, no teste funsionál halo manuál iha aparellu.
 
 \minor{Unit test iha repozitóriu}
 \begin{tbl}{|L{3.4cm}|Y|L{2.2cm}|}

@@ -235,11 +235,11 @@ Teste funsionál (\emph{black-box}) no \emph{unit test} ba módulu prinsipál se
 \kapitulu{INTRODUCTION}
 
 \subsection{Background}
-Bolu ba aniversáriu, kazamentu, no selebrasaun seluk hala'o ho pedidu antesipadu. Kada pedidu iha detallu barak: naran no kontaktu kliente, data no oras entrega, bolu hira, tier hira iha bolu ida-idak, forma no tamanu, kor, no folin. Informasaun hirak ne'e presiza loos tanba sala ki'ik bele halo bolu la tuir pedidu ka entrega tarde.
+Iha padaria ki'ik ne'ebé ema ida deit mak halo servisu hotu, kliente sei husu bolu ba aniversáriu, kazamentu, no selebrasaun sira seluk liuhosi telefone, WhatsApp, ka mai direta. Na'in ba padaria mak simu pedidu, hakerek detallu, kalkula folin, no halo bolu rasik. Pedidu ida-idak iha detallu barak: naran no kontaktu kliente, data no oras entrega, bolu hira, tier hira iha bolu ida-idak, forma, tamanu, kor, no folin. Informasaun hirak ne'e presiza loos tanba sala ki'ik bele halo bolu la tuir pedidu ka entrega tarde.
 
-Iha prátika, ema barak sei hakerek pedidu iha livru kadernu. Metodu ida-ne'e simples maibé iha risku: livru bele lakon ka estraga, susar atu buka pedidu antigu, folin kalkula ho liman no bele sala, no la iha lembrete atu hahú halo bolu iha tempu loos. Tanba ne'e, presiza dezenvolve \textbf{Cake Order Management App}, aplikasaun mobile ne'ebé rai pedidu hotu iha telemovel no fó lembrete automátiku molok entrega. Aplikasaun ne'e dezeña ba utilizadór ida (na'i-bolu) no bele uza bainhira la iha internet.
+Iha prátika, na'in ba padaria barak sei hakerek pedidu iha livru kadernu. Metodu ida-ne'e simples maibé iha risku: livru bele lakon ka estraga, susar atu buka pedidu antigu, folin kalkula ho liman no bele sala, no la iha lembrete atu hahú halo bolu iha tempu loos. Tanba ne'e, projetu ne'e dezenvolve \textbf{Cake Order Management App}, ferramenta internál ba na'in ba padaria atu rejistu no jere pedidu ne'ebé simu ona. Aplikasaun ne'e la'ós plataforma ba kliente atu halo pedidu rasik. Funsaun prinsipál mak substitui livru kadernu ho sistema dijitál ne'ebé rai pedidu hotu iha telemovel, kalkula folin automátiku, no fó lembrete molok entrega. Aplikasaun ne'e dezeña ba utilizadór ida deit (na'in ba padaria) no bele uza bainhira la iha internet.
 
-Dezenvolvimentu aplikasaun ne'e hahú husi entrevista ho utilizadór prinsipál, ne'ebé hatudu nesesidade tolu: (1) rejistu pedidu ho detallu bolu ne'ebé kompletu, (2) kalkulasaun folin automátiku tuir tamanu no forma bolu, no (3) lembrete atu halo no entrega bolu. Rekizitu hirak ne'e sai baze ba dezeñu sistema, ba database, no ba lista funsaun aplikasaun nian. Projetu ne'e mós nu'udar oportunidade atu aplika matéria Engenharia Informática -- análize sistema, database relasionál, no programasaun mobile -- ba problema reál iha negósiu ki'ik.
+Dezenvolvimentu aplikasaun ne'e hahú husi entrevista ho na'in ba padaria (utilizadór aplikasaun), ne'ebé hatudu nesesidade tolu: (1) rejistu pedidu ho detallu bolu ne'ebé kompletu, (2) kalkulasaun folin automátiku tuir tamanu no forma bolu, no (3) lembrete atu halo no entrega bolu. Rekizitu hirak ne'e sai baze ba dezeñu sistema, ba database, no ba lista funsaun aplikasaun nian. Projetu ne'e mós sai nu'udar oportunidade atu aplika matéria Engenharia Informática -- análize sistema, database relasionál, no programasaun mobile -- ba problema reál iha negósiu ki'ik.
 
 \subsection{Problem Identification}
 Bazeia ba prosesu pedidu bolu ho livru kadernu, problema prinsipál sira mak:
@@ -276,22 +276,23 @@ Problema hirak ne'e liga malu. Bainhira detallu bolu la rai ho estrutura, kalkul
 \subsection{Project Benefits}
 \begin{tbl}{|L{3.2cm}|Y|}
 \hdr{Benefisiáriu} & \hdr{Benefísiu} \tr
-Na'i-bolu (utilizadór) & Pedidu hotu rai iha telemovel, folin kalkula automátiku, no iha lembrete atu halo no entrega bolu \tr
-Kliente & Pedidu rejistu ho detallu kompletu no entrega tuir tempu ne'ebé hakbi'it \tr
-Negósiu ki'ik & Bele halo planu servisu tuir skedula no hatene pedidu pendente no prontu \tr
+Na'in ba padaria (utilizadór) & Pedidu hotu ne'ebé simu rai iha telemovel, folin kalkula automátiku, no iha lembrete atu halo no entrega bolu; la presiza hakerek iha livru kadernu \tr
+Kliente (benefísiu indireta) & Pedidu ne'ebé na'in ba padaria simu rai ho detallu kompletu no loos, entrega tuir tempu ne'ebé hakbi'it, no riske pedidu lakon ka haluha menus \tr
+Negósiu ki'ik & Bele halo planu servisu tuir skedula no hatene pedidu pendente no prontu, maske ema ida deit mak halo servisu hotu \tr
 Akadémiku & Referénsia ba dezenvolvimentu aplikasaun Android ho Kotlin, Compose, no Room iha Timor-Leste \tr
 \end{tbl}
 
 \subsection{Scope and Limitations}
 \textbf{Eskopu (\emph{scope}):}
 \begin{itemize}
-  \item Aplikasaun Android ba utilizadór ida (la presiza \emph{login}).
+  \item Aplikasaun Android nu'udar ferramenta internál ba na'in ba padaria ida (utilizadór úniku) atu rejistu no jere pedidu bolu ne'ebé simu ona; la presiza \emph{login}.
   \item Módulu: Dashboard, Orders, Clients, Schedule, Settings (Tabela Folin, Tema, Ajuda, Privasidade).
   \item Pedidu bele iha bolu barak, no bolu ida-idak bele iha tier barak ho forma, tamanu, no kor rasik.
   \item Database lokál (Room/SQLite) no notifikasaun alarme.
 \end{itemize}
 \minor{Limitasaun:}
 \begin{itemize}
+  \item Aplikasaun la iha interface ba kliente: kliente la bele halo pedidu, haree estadu pedidu, ka selu direta iha aplikasaun. Pedidu simu liuhosi kanál seluk (telefone, WhatsApp, ka mai direta) no na'in ba padaria mak rejistu iha aplikasaun.
   \item Aplikasaun ne'e ba Android deit (minSdk 26); seidauk iha versaun iOS.
   \item Dadus rai iha telemovel deit; seidauk iha sinkronizasaun \emph{cloud} no uza-na'in barak.
   \item Sistema la kobre pagamentu \emph{online}, stok sasán, no kontabilidade kompletu.

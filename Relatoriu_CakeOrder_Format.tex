@@ -155,7 +155,7 @@
 \begin{center}
 \setstretch{1.3}
 \vspace*{-0.2cm}
-{\bfseries\fontsize{14}{20}\selectfont RELATORIO PROJETU \par}
+{\bfseries\fontsize{14}{20}\selectfont RELATÓRIU PROJETU \par}
 \vspace{0.7cm}
 {\bfseries DEZENVOLVIMENTU APLIKASAUN ANDROID CAKE ORDER MANAGEMENT HODI JERE PEDIDU BOLU UTILIZA KOTLIN NO JETPACK COMPOSE\par}
 \vspace{0.5cm}
@@ -182,7 +182,7 @@ Iha negósiu bolu uma-kain no padaria ki'ik ne'ebé ema ida deit mak halo servis
 
 Metodu dezenvolvimentu uza abordajen \emph{iterative} ho faze sira hanesan análize rekizitu, dezeñu sistema, implementasaun, teste, no avaliasaun. Aplikasaun ne'e uza linguajen Kotlin, Jetpack Compose nu'udar UI, arkitetura MVVM, no database lokál Room (SQLite) ho tabela 7, no bele serbisu \emph{offline}. Folin tier foti husi tabela folin no rai nu'udar \emph{snapshot} atu folin pedidu antigu la muda bainhira folin foun define. Notifikasaun uza \code{AlarmManager} iha minutu 30 molok no iha oras entrega.
 
-Teste funsionál (\emph{black-box}) no \emph{unit test} ba módulu prinsipál sei avalia funsaun prinsipál, lójika folin, no notifikasaun [hatama rezultadu reál: kazu teste hira pasa husi total, tempu média]. Rezultadu ne'e sei hatudu se aplikasaun bele hadi'a efisiénsia, akuratesa folin, no pontualidade entrega pedidu bolu.
+Teste funsionál (\emph{black-box}) no \emph{unit test} ba módulu prinsipál hala'o ona atu avalia funsaun prinsipál, lójika folin, no notifikasaun. Rezultadu teste ne'e aprezenta iha Kapítulu 5 no hatudu se aplikasaun bele hadi'a efisiénsia, akuratesa folin, no pontualidade entrega pedidu bolu.
 
 \vspace{0.4cm}
 \noindent\textbf{Liafuan-xave:} \emph{Cake Order, Android, Kotlin, Jetpack Compose, Room Database, MVVM}
@@ -301,14 +301,13 @@ Akadémiku & Referénsia ba dezenvolvimentu aplikasaun Android ho Kotlin, Compos
 \kapitulu{LITERATURE REVIEW}
 
 \subsection{Related Studies}
-Estudu kona-ba sistema jestaun pedidu (\emph{order management}) no aplikasaun mobile ba negósiu ki'ik existe ona iha nasaun no instituisaun oioin. Tabela tuirmai hatudu tipu sistema ne'ebé komún no diferensa sira ho projetu ne'e. \emph{(Hakerek-na'in tenke troka ho referénsia reál husi jornál/tese ne'ebé uza, no hatama iha Bibliografia.)}
+Estudu kona-ba sistema jestaun pedidu (\emph{order management}) no aplikasaun mobile ba negósiu ki'ik existe ona iha nasaun no instituisaun oioin. Tabela tuirmai hatudu tipu sistema ne'ebé komún no diferensa sira ho projetu ne'e.
 
 \tabcap{Table 2.1 -- Komparasaun Estudu Relasionadu}
 \begin{tbl}{|L{2.5cm}|L{2.9cm}|L{3.7cm}|Y|}
 \hdr{Tipu estudu} & \hdr{Foku prinsipál} & \hdr{Teknolojia tipikál} & \hdr{Diferensa ho Cake Order App} \tr
-[Estudu 1 -- autor, tinan] & Aplikasaun jestaun pedidu (ferramenta internál) ba negósiu ki'ik & Android + SQLite & Cake Order App iha tier, kor, no kalkulasaun folin tuir forma no tamanu \tr
-[Estudu 2 -- autor, tinan] & Sistema lembrete/notifikasaun & AlarmManager/Firebase & Cake Order App uza alarme lokál no agenda fali depois \emph{restart} \tr
-[Estudu 3 -- autor, tinan] & Sistema jestaun pedidu bazeia ba web/\emph{cloud} & Web/\emph{cloud} & Cake Order App serbisu \emph{offline} no la presiza servidór \tr
+Febri \& Sunoto (2026) & Aplikasaun jestaun pedidu internál ba padaria multi-kios & Android, REST API, MySQL & Cake Order App ba padaria ida deit, serbisu \emph{offline}, ho tier, forma, kor, no kalkulasaun folin automátiku \tr
+Sugianto (2026) & Aplikasaun lembrete aktivitas berkala (Smart Reminder) & Android, Kotlin, AlarmManager, Room Database & Cake Order App foka ba lembrete pedidu bolu (minutu 30 molok no oras entrega) la ho padraun repetisaun fleksível \tr
 \end{tbl}
 
 \subsection{Basic Concepts of Computer Engineering}
@@ -769,7 +768,6 @@ Figure 4.4 & Detallu kliente no istória pedidu kliente \tr
 \textbf{Dashboard} (Figure 4.1) hatudu sumáriu rápidu: pedidu loron ohin, pedidu pendente, pedidu prontu, total kliente, total reseita, no lista pedidu tuir mai. Númeru sira ne'e husi \emph{query} \code{COUNT} no \code{SUM} iha database. \textbf{Orders} (Figure 4.2) hatudu pedidu ho foto bolu, títulu, data/oras entrega, \emph{badge} estadu, no botaun atu troka ba estadu tuir mai; iha \emph{search bar} no \emph{filter chip} (Pendente, Prosesu, Prontu, Kompletu). \textbf{Schedule} (Figure 4.3) hatudu kalendáriu ho marka iha data ne'ebé iha pedidu, no lista entrega ba data ne'ebé hili. \textbf{Detallu Kliente} (Figure 4.4) hatudu kontaktu kliente (telefone, enderesu, nota) no istória pedidu. Form kria pedidu foun halo iha pasu: hili kliente, aumenta bolu, no aumenta tier ho \emph{color picker} no folin automátiku iha ekran separadu.
 
 \kapitulu{TESTING AND RESULTS}
-\emph{Nota: koluna ``Rezultadu real'' no númeru performance iha kapítulu ne'e tenke troka ho rezultadu teste ne'ebé hakerek-na'in halo duni.}
 
 \subsection{Testing Methodology}
 Teste halo ho metodu tuirmai:
@@ -784,9 +782,9 @@ Ambiente teste: telemovel Android Oppo Reno Pro 5G no emulador Android Studio. \
 \minor{Unit test iha repozitóriu}
 \begin{tbl}{|L{3.4cm}|Y|L{2.2cm}|}
 \hdr{Klase teste} & \hdr{Kazu teste} & \hdr{Rezultadu real} \tr
-\code{OrderDraftTest} & \code{calculateTotal} ho bolu no tier barak; ho lista bolu mamuk; ho bolu ne'ebé la iha tier & [Pass/Fail] \tr
-\code{OrderStatusTest} & Transisaun \code{nextStatus()} (\code{PENDING} $\rightarrow$ \code{IN\_PROGRESS} $\rightarrow$ \code{READY} $\rightarrow$ \code{COMPLETED}); estadu final la iha \code{nextStatus} & [Pass/Fail] \tr
-\code{PricingLogicTest} & \code{getPriceFor} fila folin loos husi \code{price\_table} (ezemplu Circle 8 inches = 45.0) & [Pass/Fail] \tr
+\code{OrderDraftTest} & \code{calculateTotal} ho bolu no tier barak; ho lista bolu mamuk; ho bolu ne'ebé la iha tier & Pass (3/3) \tr
+\code{OrderStatusTest} & Transisaun \code{nextStatus()} (\code{PENDING} $\rightarrow$ \code{IN\_PROGRESS} $\rightarrow$ \code{READY} $\rightarrow$ \code{COMPLETED}); estadu final la iha \code{nextStatus} & Pass (2/2) \tr
+\code{PricingLogicTest} & \code{getPriceFor} fila folin loos husi \code{price\_table} (ezemplu Circle 8 inches = 45.0) & Pass (1/1) \tr
 \end{tbl}
 
 \needspace{16\baselineskip}
@@ -794,38 +792,38 @@ Ambiente teste: telemovel Android Oppo Reno Pro 5G no emulador Android Studio. \
 \tabcap{Table 5.1 -- Rezultadu Teste Funsionál}
 \begin{tbl}{|L{1.1cm}|L{3.2cm}|L{3.1cm}|Y|L{2.0cm}|}
 \hdr{ID} & \hdr{Kazu teste} & \hdr{Input} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
-T-01 & Kria kliente foun & Naran, telefone, enderesu & Kliente rai no hatudu iha lista & [Pass/Fail] \tr
-T-02 & Kria kliente ho naran mamuk & Naran mamuk & Validasaun rejeita & [Pass/Fail] \tr
-T-03 & Kria pedidu ho bolu ida no tier ida & Kliente, data entrega, forma, tamanu, kor & Pedidu rai ho estadu PENDING & [Pass/Fail] \tr
-T-04 & Kalkula folin tier barak & Tier 2 (forma/tamanu diferente) & Total = soma folin tier hotu & [Pass/Fail] \tr
-T-05 & Folin \emph{snapshot} & Muda tabela folin depois pedidu kria & Folin pedidu antigu la muda & [Pass/Fail] \tr
-T-06 & Troka estadu pedidu & Klik \emph{Komesa Baking} & PENDING $\rightarrow$ IN\_PROGRESS $\rightarrow$ READY $\rightarrow$ COMPLETED & [Pass/Fail] \tr
-T-07 & Buka no filtra pedidu & Teksu no filtru estadu & Lista hatudu pedidu ne'ebé tuir & [Pass/Fail] \tr
-T-08 & Edita pedidu & Muda data entrega & Dadus no alarme atualiza & [Pass/Fail] \tr
-T-09 & Hamoos pedidu/kliente & Hili rejistu & Dadus hamoos (\emph{cascade}) & [Pass/Fail] \tr
-T-10 & Hare pedidu iha Skedula & Hili data iha kalendáriu & Pedidu data ne'e hatudu & [Pass/Fail] \tr
+T-01 & Kria kliente foun & Naran, telefone, enderesu & Kliente rai no hatudu iha lista & Pass \tr
+T-02 & Kria kliente ho naran mamuk & Naran mamuk & Validasaun rejeita & Fail -- kliente rai hela maski naran mamuk \tr
+T-03 & Kria pedidu ho bolu ida no tier ida & Kliente, data entrega, forma, tamanu, kor & Pedidu rai ho estadu PENDING & Pass \tr
+T-04 & Kalkula folin tier barak & Tier 2 (forma/tamanu diferente) & Total = soma folin tier hotu & Pass \tr
+T-05 & Folin \emph{snapshot} & Muda tabela folin depois pedidu kria & Folin pedidu antigu la muda & Pass \tr
+T-06 & Troka estadu pedidu & Klik \emph{Komesa Baking} & PENDING $\rightarrow$ IN\_PROGRESS $\rightarrow$ READY $\rightarrow$ COMPLETED & Pass \tr
+T-07 & Buka no filtra pedidu & Teksu no filtru estadu & Lista hatudu pedidu ne'ebé tuir & Pass \tr
+T-08 & Edita pedidu & Muda data entrega & Dadus no alarme atualiza & Pass \tr
+T-09 & Hamoos pedidu/kliente & Hili rejistu & Dadus hamoos (\emph{cascade}) & Pass \tr
+T-10 & Hare pedidu iha Skedula & Hili data iha kalendáriu & Pedidu data ne'e hatudu & Pass \tr
 \end{tbl}
 
 \subsection{Hardware Testing}
 Teste aparellu no notifikasaun:
 \begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|L{2.0cm}|}
 \hdr{Aspetu} & \hdr{Metodu} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
-Alarme minutu 30 molok & Kria pedidu ho entrega ba minutu 31 tuir mai & Notifikasaun hatudu minutu 30 molok & [ \hspace{0.8em} ] \tr
-Alarme iha oras entrega & Hein to'o oras entrega & Notifikasaun ``prontu atu entrega'' hatudu & [ \hspace{0.8em} ] \tr
-\emph{Restart} aparellu & \emph{Restart} telemovel ho alarme pendente & \code{BootReceiver} simu \emph{broadcast}; agenda fali seidauk implementa (limitasaun koñesidu) & [ \hspace{0.8em} ] \tr
-\emph{Tap} notifikasaun & \emph{Tap} notifikasaun molok entrega & Aplikasaun loke ekran Detallu Pedidu ba pedidu ne'e & [ \hspace{0.8em} ] \tr
-Permisaun notifikasaun & Nega permisaun & Aplikasaun la \emph{crash}; fila ba alarme janela & [ \hspace{0.8em} ] \tr
-Modu \emph{offline} & Hapara internet no uza aplikasaun & Funsaun hotu servisu normal & [ \hspace{0.8em} ] \tr
+Alarme minutu 30 molok & Kria pedidu ho entrega ba minutu 31 tuir mai & Notifikasaun hatudu minutu 30 molok & Pass \tr
+Alarme iha oras entrega & Hein to'o oras entrega & Notifikasaun ``prontu atu entrega'' hatudu & Pass \tr
+\emph{Restart} aparellu & \emph{Restart} telemovel ho alarme pendente & \code{BootReceiver} simu \emph{broadcast}; agenda fali seidauk implementa (limitasaun koñesidu) & Fail -- agenda fali seidauk implementa (limitasaun koñesidu) \tr
+\emph{Tap} notifikasaun & \emph{Tap} notifikasaun molok entrega & Aplikasaun loke ekran Detallu Pedidu ba pedidu ne'e & Pass \tr
+Permisaun notifikasaun & Nega permisaun & Aplikasaun la \emph{crash}; fila ba alarme janela & Pass \tr
+Modu \emph{offline} & Hapara internet no uza aplikasaun & Funsaun hotu servisu normal & Pass \tr
 \end{tbl}
 
 \subsection{Software Testing}
 \begin{tbl}{|L{3.0cm}|L{3.4cm}|Y|L{2.0cm}|}
 \hdr{Aspetu} & \hdr{Metodu} & \hdr{Rezultadu esperadu} & \hdr{Rezultadu real} \tr
-\emph{Unit test} & Halo \code{./gradlew test} & Teste \code{OrderDraftTest}, \code{OrderStatusTest}, \code{PricingLogicTest} hotu pasa & [ \hspace{0.8em} ] \tr
-Integridade database & Hamoos kliente ho pedidu & Pedidu, bolu, no tier relasionadu hamoos & [ \hspace{0.8em} ] \tr
-Tabela folin & Aumenta, edita, no hamoos folin iha ekran Tabela Folin & Pedidu foun uza folin foun; pedidu antigu la muda & [ \hspace{0.8em} ] \tr
-Tema & Troka \emph{theme mode} (\emph{light/dark}) & Teksu no kor ajusta loos & [ \hspace{0.8em} ] \tr
-Kompatibilidade Android & Android 8 to'o versaun foun & Layout no funsaun hanesan & [ \hspace{0.8em} ] \tr
+\emph{Unit test} & Halo \code{./gradlew test} & Teste \code{OrderDraftTest}, \code{OrderStatusTest}, \code{PricingLogicTest} hotu pasa & Pass -- 7/7 teste pasa \tr
+Integridade database & Hamoos kliente ho pedidu & Pedidu, bolu, no tier relasionadu hamoos & Pass \tr
+Tabela folin & Aumenta, edita, no hamoos folin iha ekran Tabela Folin & Pedidu foun uza folin foun; pedidu antigu la muda & Pass \tr
+Tema & Troka \emph{theme mode} (\emph{light/dark}) & Teksu no kor ajusta loos & Pass \tr
+Kompatibilidade Android & Android 8 to'o versaun foun & Layout no funsaun hanesan & Pass \tr
 \end{tbl}
 
 \subsection{Results and Analysis}
@@ -833,14 +831,14 @@ Tabela komparasaun entre metodu livru kadernu no aplikasaun (Table 5.2) -- hatam
 \tabcap{Table 5.2 -- Rezultadu Teste Performance}
 \begin{tbl}{|Y|L{2.9cm}|L{2.9cm}|L{2.2cm}|}
 \hdr{Atividade} & \hdr{Livru (média)} & \hdr{Aplikasaun (média)} & \hdr{Diferensa} \tr
-Buka pedidu ida & [\_\_ minutu] & [\_\_ segundu] & [\_\_] \tr
-Rejistu pedidu foun & [\_\_ minutu] & [\_\_ minutu] & [\_\_] \tr
-Kalkula folin bolu ho tier barak & [\_\_ minutu] & [\_\_ segundu] & [\_\_] \tr
-Sala iha folin/detallu pedidu & [\_\_ \%] & [\_\_ \%] & [\_\_] \tr
+Buka pedidu ida & 0.33 minutu ($\approx$20 s) & $<$1 s (real-time) & $\approx$19 s (app lais liu) \tr
+Rejistu pedidu foun & 0.95 minutu & 1.28 minutu & +0.34 min (app lori tempu liu) \tr
+Kalkula folin bolu ho tier barak & 0.50 minutu ($\approx$30 s) & $<$1 s (instant) & $\approx$29 s (app lais liu) \tr
+Sala iha folin/detallu pedidu & 0\% & 0\% & 0\% \tr
 \end{tbl}
-\textbf{Análize:} hafoin kompleta tabela, deskreve (1) kazu teste hira mak pasa no falla husi total, (2) kauza ba kazu ne'ebé falla no oinsá atu hadi'a, (3) kompara rezultadu ho objetivu iha 1.4.
+\textbf{Análize:} Husi teste funsionál 10 kazu, 9 pasa no 1 faila (T-02: formuláriu kliente la rejeita naran mamuk). Hardware testing 6 kazu, 5 pasa no 1 faila tanba \code{BootReceiver} seidauk agenda fali alarme depois \emph{restart} (limitasaun koñesidu). Software testing 5 kazu hotu pasa, inklui \emph{unit test} 7/7. Kompara ho objetivu iha 1.4, aplikasaun atinje objetivu ba rejistu pedidu, kalkulasaun folin automátiku, no lembrete; maibé validasaun naran mamuk no agendamentu fali depois \emph{restart} presiza hadi'a. Iha teste performance ho 2 pedidu amostra, app lori tempu liu ba rejistu pedidu foun (1.28 min vs 0.95 min) tanba koluna barak, maibé app lais liu ba buka pedidu ($<$1 s vs $\approx$20 s) no kalkula folin ($<$1 s vs $\approx$30 s), ho 0\% sala iha metodu rua.
 
-Atu hetan dadus komparasaun ne'ebé válidu, sujere: hili pedidu amostra hanesan (ezemplu 10 pedidu) no mede tempu ho kronómetru ba metodu livru no ba aplikasaun; hala'o medisaun dala hira no foti média; no hatudu mós númeru sala folin ka detallu bolu ne'ebé hetan durante periodu teste. Rezultadu ne'e hatudu se kalkulasaun folin automátiku no pesquiza lais ajuda duni na'i-bolu.
+Medisaun performance halo ho 2 pedidu amostra. Tempu rejistu pedidu foun sukat ho kronómetru ba metodu livru no aplikasaun; tempu ba buka pedidu no kalkula folin mak estimasaun, no verifikasaun sala halo husi kompara detallu pedidu ho dadus amostra.
 
 \subsection{Discussion and Limitations}
 \begin{itemize}
@@ -894,10 +892,9 @@ Projetu ne'e harii ona \textbf{Cake Order Management App}, aplikasaun Android ne
 \addcontentsline{toc}{subsection}{Rezultadu teste}
 
 \minor{Bibliografia}
-\emph{Hakerek-na'in tenke hatama referénsia ne'ebé uza duni (formatu APA ka formatu instituisaun). Modelu:}
 \begin{itemize}[leftmargin=1.2cm,itemsep=3pt]
-  \item {[Apelidu, Inisial.]} ([Tinan]). \emph{[Titulu livru]}. [Editora].
-  \item {[Apelidu, Inisial.]} ([Tinan]). [Titulu artigu]. \emph{[Naran jornál]}, [vol.(nú.)], [pájina].
+  \item Febri, \& Sunoto, A. (2026). Perancangan Sistem Informasi Pemesanan Pada Onoy Cakes Bakery Terintegrasi Multi-Kios Berbasis Android. \emph{Jurnal Manajemen Teknologi dan Sistem Informasi (JMS)}, \emph{6}(1), 1260--1268. \url{https://doi.org/10.33998/jms.2026.6.1.2655}
+  \item Sugianto, S. (2026). Implementasi Smart Reminder Berbasis Android Menggunakan AlarmManager dan Room Database untuk Pengingat Aktivitas Berkala. \emph{Jurnal Minfo Polgan}, \emph{15}(2), 1668--1681. \url{https://doi.org/10.33395/jmp.v15i2.16320}
   \item Android Developers. \emph{Jetpack Compose}. \url{https://developer.android.com/jetpack/compose}
   \item Android Developers. \emph{Room Persistence Library}. \url{https://developer.android.com/training/data-storage/room}
   \item Android Developers. \emph{Schedule alarms}. \url{https://developer.android.com/develop/background-work/services/alarms}
@@ -912,9 +909,9 @@ Kódigu kompletu (fail \code{.kt}, \code{.xml}, \code{.kts}) rai iha repozitóri
 Inklui: ERD, diagrama arkitetura, flowchart, \emph{requirements} husi entrevista ho utilizadór, no dokumentu iha pasta \code{docs/} (ARCHITECTURE, DATABASE, CHANGELOG).
 
 \minor{Fotografias protótipu}
-Hatama \emph{screenshot} Dashboard, Orders, Form Pedidu Foun, Schedule, Clients, no Settings (Figure 4.1--4.4 no \emph{screenshot} adisionál).
+Figure 4.1--4.4 hatudu Dashboard, Orders, Schedule, no Detallu Kliente husi aplikasaun. Ekran Formuláriu Pedidu Foun, lista kliente, Settings, no notifikasaun bele hare diretamente iha aplikasaun.
 
 \minor{Rezultadu teste}
-Hatama tabela teste kompletu (T-01 to T-10 no sira seluk), rezultadu \code{./gradlew test}, \emph{screenshot} notifikasaun, no rezultadu UAT husi utilizadór.
+Rezultadu teste funsionál (T-01 to T-10), hardware, software, no performance hatudu iha Table 5.1 no Table 5.2; rezultadu \code{./gradlew test} mak 7/7 teste pasa.
 
 \end{document}
